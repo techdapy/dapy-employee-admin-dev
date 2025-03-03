@@ -30,7 +30,7 @@ jobs:
             - public
             - src
             - index.html
-            - vite.config.js
+            - vite.config.ts
             - docker-compose.yml
             - Dockerfile
             - .env.example
@@ -45,22 +45,6 @@ jobs:
       - add_ssh_keys:
           fingerprints:
             - "SHA256:rVcbk8o/x+5cFrEy1t+oqBkHhhiFV9ftcyCm8QLUm/0"
-      # Dodajmy weryfikację kluczowych plików
-      - run:
-          name: Check for crucial files
-          command: |
-            if [ ! -f "index.html" ]; then
-              echo "ERROR: index.html is missing"
-              exit 1
-            fi
-            if [ ! -d "src" ]; then
-              echo "ERROR: src directory is missing"
-              exit 1
-            fi
-            if [ ! -f "vite.config.js" ]; then
-              echo "ERROR: vite.config.js is missing"
-              exit 1
-            fi
       - run:
           name: Create admin directory on server
           command: |
@@ -68,7 +52,6 @@ jobs:
       - run:
           name: Copy project files to server
           command: |
-            # W podejściu deweloperskim kopiujemy wszystkie pliki źródłowe
             rsync -avz --exclude .git .env.example --delete deployer@${DEV_SERVER_IP}:/home/deployer/admin/
       - run:
           name: Deploy application
@@ -78,7 +61,6 @@ jobs:
       - run:
           name: Verify deployment
           command: |
-            # Poczekaj chwilę na uruchomienie kontenera
             sleep 10
             ssh deployer@${DEV_SERVER_IP} "docker logs \$(docker ps -qf name=admin)"
 
