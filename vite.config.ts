@@ -40,9 +40,18 @@ export default defineConfig(({ mode }) => ({
     port: 5173
   },
   build: {
-    sourcemap: mode === "development", // Corrected spelling
+    sourcemap: mode === "development",
     outDir: 'dist'
   },
   resolve: { alias },
-  base: '/', // Set to absolute path for web serving
+  base: '/',
+
+  // Explicitly define the entry point
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html')
+      }
+    }
+  }
 }));
