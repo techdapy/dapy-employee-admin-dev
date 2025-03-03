@@ -33,7 +33,6 @@ jobs:
             - vite.config.ts
             - docker-compose.yml
             - Dockerfile
-            - .env.example
             - dist
 
   deploy:
@@ -52,7 +51,7 @@ jobs:
       - run:
           name: Copy project files to server
           command: |
-            rsync -avz --exclude .git .env.example --delete deployer@${DEV_SERVER_IP}:/home/deployer/admin/
+            rsync -avz --exclude .git --delete deployer@${DEV_SERVER_IP}:/home/deployer/admin/
       - run:
           name: Deploy application
           command: |
