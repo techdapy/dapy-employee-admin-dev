@@ -36,11 +36,13 @@ const alias = [
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
   server: {
-    host: true,
+    host: '0.0.0.0',
+    port: 5173
   },
   build: {
-    sourcemap: mode === "developement",
+    sourcemap: mode === "development", // Corrected spelling
+    outDir: 'dist'
   },
   resolve: { alias },
-  base: "./",
+  base: '/', // Set to absolute path for web serving
 }));
