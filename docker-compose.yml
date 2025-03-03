@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  admin:
+    build: .
+    container_name: dapy_admin
+    restart: always
+    ports:
+      - "5173:5173"  # Expose the dev server port
+    environment:
+      NODE_ENV: development
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dapy_admin.rule=Host(`dev.app.dapy.io`) && PathPrefix(`/admin`)
+      - traefik.http.routers.dapy_admin.entrypoints=websecure
+      - traefik.http.routers.dapy_admin.tls.certresolver=letsencrypt
+      - traefik.http.middlewares.strip-admin-prefix.stripprefix.prefixes=/admin
+      - traefik.http.routers.dapy_admin.middlewares=strip-admin-prefix
+      - traefik.http.services.dapy_admin.loadbalancer.server.port=5173
+      - traefik.http.services.dapy_admin.loadbalancer.healthcheck.path=/
+      - traefik.http.services.dapy_admin.loadbalancer.healthcheck.interval=10s
+    networks:
+      - backend_app-network
+
+networks:
+  backend_app-network:
+    external: true  # Use existing network created by Traefik
