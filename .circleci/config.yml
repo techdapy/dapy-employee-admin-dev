@@ -56,12 +56,12 @@ jobs:
           name: Copy environment variables
           command: |
             ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_API_KEY=${VITE_FIREBASE_API_KEY}' > /home/deployer/admin/.env"
-            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_AUTH_DOMAIN=${VITE_FIREBASE_AUTH_DOMAIN}' > /home/deployer/admin/.env"
-            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_PROJECT_ID=${VITE_FIREBASE_PROJECT_ID}' > /home/deployer/admin/.env"
-            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_STORAGE_BUCKET=${VITE_FIREBASE_STORAGE_BUCKET}' > /home/deployer/admin/.env"
-            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_MESSAGING_SENDER_ID=${VITE_FIREBASE_AMESSAGING_SENDER_ID}' > /home/deployer/admin/.env"
-            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_APP_ID=${VITE_FIREBASE_APP_ID}' > /home/deployer/admin/.env"
-            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_API_URL=${VITE_API_URL}' > /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_AUTH_DOMAIN=${VITE_FIREBASE_AUTH_DOMAIN}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_PROJECT_ID=${VITE_FIREBASE_PROJECT_ID}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_STORAGE_BUCKET=${VITE_FIREBASE_STORAGE_BUCKET}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_MESSAGING_SENDER_ID=${VITE_FIREBASE_AMESSAGING_SENDER_ID}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_APP_ID=${VITE_FIREBASE_APP_ID}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_API_URL=${VITE_API_URL}' >> /home/deployer/admin/.env"
       - run:
           name: Deploy application
           command: |
