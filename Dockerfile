@@ -4,11 +4,11 @@ FROM node:22-alpine
 # Set the working directory inside the container
 WORKDIR /app
 
-# Copy package.json and package-lock.json
-COPY package*.json ./
+# Copy package.json
+COPY package.json ./
 
 # Install dependencies
-RUN npm install
+RUN yarn install
 
 # Copy the rest of your application files
 COPY . .
