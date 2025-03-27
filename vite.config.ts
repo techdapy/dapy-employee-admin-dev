@@ -53,5 +53,8 @@ export default defineConfig(({ mode }) => ({
         main: path.resolve(__dirname, 'index.html')
       }
     }
-  }
+  },
+  optimizeDeps: {
+    include: ["react", "react-dom", "react-admin"],
+  },
 }));
