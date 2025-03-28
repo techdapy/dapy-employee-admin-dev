@@ -1,0 +1,21 @@
+services:
+  admin:
+    build: .
+    container_name: dapy_admin
+    restart: always
+    ports:
+      - "5173:5173"  # Expose the dev server port
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dapy_backend.rule=Host(`dev.app.dapy.io`)
+      - traefik.http.routers.dapy_backend.entrypoints=websecure
+      - traefik.http.routers.dapy_backend.tls.certresolver=letsencrypt
+      - traefik.http.services.dapy_backend.loadbalancer.server.port=5173
+      - traefik.http.routers.dapy_backend.middlewares=ssl-redirect
+      - traefik.http.middlewares.ssl-redirect.redirectscheme.scheme=https
+    networks:
+      - backend_app-network
+
+networks:
+  backend_app-network:
+    external: true  # Use existing network created by Traefik

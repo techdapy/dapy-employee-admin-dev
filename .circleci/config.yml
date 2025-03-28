@@ -1,0 +1,88 @@
+version: 2.1
+
+jobs:
+  build-and-test:
+    docker:
+      - image: node:22
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "yarn.lock" }}
+            - v1-dependencies-
+      - run:
+          name: Install dependencies
+          command: yarn install
+      - save_cache:
+          key: v1-dependencies-{{ checksum "yarn.lock" }}
+          paths:
+            - ./node_modules
+      # W podejściu deweloperskim budowanie nie jest konieczne, ale zachowujemy dla weryfikacji
+      - run:
+          name: Build app
+          command: yarn run build
+      # Przechowujemy wszystkie pliki źródłowe, nie tylko dist
+      - persist_to_workspace:
+          root: .
+          paths:
+            - package.json
+            - yarn.lock
+            - public
+            - src
+            - index.html
+            - vite.config.ts
+            - docker-compose.yml
+            - Dockerfile
+            - dist
+
+  deploy:
+    machine:
+      image: ubuntu-2404:current
+    steps:
+      - attach_workspace:
+          at: /home/circleci/project
+      - add_ssh_keys:
+          fingerprints:
+            - "SHA256:rVcbk8o/x+5cFrEy1t+oqBkHhhiFV9ftcyCm8QLUm/0"
+      - run:
+          name: Create admin directory on server
+          command: |
+            ssh deployer@${DEV_SERVER_IP} "mkdir -p /home/deployer/admin"
+      - run:
+          name: Copy project files to server
+          command: |
+            rsync -avz --exclude .git . deployer@${DEV_SERVER_IP}:/home/deployer/admin/
+      - run:
+          name: Copy environment variables
+          command: |
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_API_KEY=${VITE_FIREBASE_API_KEY}' > /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_AUTH_DOMAIN=${VITE_FIREBASE_AUTH_DOMAIN}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_PROJECT_ID=${VITE_FIREBASE_PROJECT_ID}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_STORAGE_BUCKET=${VITE_FIREBASE_STORAGE_BUCKET}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_MESSAGING_SENDER_ID=${VITE_FIREBASE_MESSAGING_SENDER_ID}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_FIREBASE_APP_ID=${VITE_FIREBASE_APP_ID}' >> /home/deployer/admin/.env"
+            ssh deployer@${DEV_SERVER_IP} "echo 'VITE_API_URL=${VITE_API_URL}' >> /home/deployer/admin/.env"
+      - run:
+          name: Deploy application
+          command: |
+            ssh deployer@${DEV_SERVER_IP} "cd /home/deployer/admin && docker-compose down || true"
+            ssh deployer@${DEV_SERVER_IP} "cd /home/deployer/admin && docker-compose up -d --build"
+      - run:
+          name: Verify deployment
+          command: |
+            sleep 10
+            ssh deployer@${DEV_SERVER_IP} "docker logs \$(docker ps -qf name=admin)"
+
+workflows:
+  version: 2
+  build-test-deploy:
+    jobs:
+      - build-and-test
+      - deploy:
+          requires:
+            - build-and-test
+          filters:
+            branches:
+              only:
+                - main
+                - ci-cd-init
