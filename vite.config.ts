@@ -53,10 +53,10 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "0.0.0.0",
     port: 5173,
-    allowedHosts: ["dev.app.dapy.io"],
+    allowedHosts: ["dev.app.dapy.io", "dev.app.dapy.io/admin"],
   },
   resolve: { alias },
-  base: "/",
+  base: "/admin",
   // Explicitly define the entry point
   build: {
     sourcemap: mode === "development",
