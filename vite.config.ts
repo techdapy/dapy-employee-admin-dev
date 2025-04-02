@@ -52,7 +52,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [react()],
   server: {
     host: "0.0.0.0",
-    port: 443,
+    port: 80,
     allowedHosts: ["dev.app.dapy.io"],
   },
   resolve: { alias },
