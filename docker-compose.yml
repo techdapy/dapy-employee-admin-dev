@@ -7,11 +7,12 @@ services:
       - "5173:5173"  # Expose the dev server port
     labels:
       - traefik.enable=true
-      - traefik.http.routers.dapy_backend.rule=Host(`dev.app.dapy.io`)
-      - traefik.http.routers.dapy_backend.entrypoints=websecure
-      - traefik.http.routers.dapy_backend.tls.certresolver=letsencrypt
-      - traefik.http.services.dapy_backend.loadbalancer.server.port=5173
-      - traefik.http.routers.dapy_backend.middlewares=ssl-redirect
+      - traefik.http.routers.dapy_admin.rule=Host(`dev.app.dapy.io`) && PathPrefix(`/admin`)
+      - traefik.http.routers.dapy_admin.entrypoints=websecure
+      - traefik.http.routers.dapy_admin.tls.certresolver=letsencrypt
+      - traefik.http.services.dapy_admin.loadbalancer.server.port=5173
+      - traefik.http.middlewares.admin-stripprefix.stripprefix.prefixes=/admin
+      - traefik.http.routers.dapy_admin.middlewares=admin-stripprefix,ssl-redirect
       - traefik.http.middlewares.ssl-redirect.redirectscheme.scheme=https
     networks:
       - backend_app-network
