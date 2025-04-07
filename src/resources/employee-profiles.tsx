@@ -86,7 +86,9 @@ export const EmployeeProfileList = () => (
     sort={{ field: "createdAt", order: "DESC" }}
   >
     <Datagrid>
-      <TextField source="positionTitle" label="Position name" />
+      <TextField source="firstName" label="First name" />
+      <TextField source="lastName" label="Last name" />
+      <TextField source="positionTitle" label="Position" />
       <ReferenceField source="unitId" reference="units" />
       <TextField source="status" />
       <TextField source="workId" label="Work ID" />
@@ -140,6 +142,8 @@ export const EmployeeProfileCreate = () => {
           optionText="name"
           optionValue="id"
         />
+        <TextInput required source="firstName" label="First name" />
+        <TextInput required source="lastName" label="Last name" />
         <TextInput required source="positionTitle" label="Position name" />
         <SelectInput
           required
@@ -185,14 +189,17 @@ export const EmployeeProfileEdit = () => (
 export const EmployeeProfileShow = () => (
   <Show>
     <SimpleShowLayout>
-      <TextField source="id" />
-      <ReferenceField source="unitId" reference="units" />
+      <TextField source="firstName" label="First name" />
+      <TextField source="lastName" label="Last name" />
       <TextField source="positionTitle" label="Position name" />
+      <ReferenceField source="unitId" reference="units" />
       <TextField source="status" />
       <TextField source="workId" label="Work ID" />
       <TextField source="workEmail" label="Work e-mail" />
       <TextField source="workPhoneNumber" label="Work phone number" />
       <TextField source="totalSalary" label="Salary" />
+      <TextField source="dapyEmployeeId" label="Dapy Employee ID" />
+      <TextField source="id" label="Database ID" />
       <DateField source="createdAt" showTime />
       <DateField source="updatedAt" showTime label="Last updated at" />
     </SimpleShowLayout>
