@@ -85,4 +85,4 @@ workflows:
             branches:
               only:
                 - main
-                - ci-cd-init
+                - fix/ssl
