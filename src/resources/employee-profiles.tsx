@@ -112,7 +112,6 @@ export const EmployeeProfileCreate = () => {
         sort: { field: "name", order: "ASC" },
         pagination: { page: 1, perPage: 100 },
       });
-      console.log(data);
       setUnits(data);
     } else {
       setUnits([]);
