@@ -6,9 +6,9 @@ jobs:
       - image: node:22
     steps:
       - checkout
-      - restore_cache:
-          keys:
-            - v1-dependencies-{{ checksum "yarn.lock" }}
+      # - restore_cache:
+      #     keys:
+      #       - v1-dependencies-{{ checksum "yarn.lock" }}
       - run:
           name: Install dependencies
           command: yarn install
