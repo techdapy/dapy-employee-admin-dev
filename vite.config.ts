@@ -44,10 +44,6 @@ const alias = [
     find: "ra-data-fakerest",
     replacement: path.resolve(__dirname, "./node_modules/ra-data-fakerest/src"),
   },
-  {
-    find: "ra-ui-materialui",
-    replacement: path.resolve(__dirname, "./node_modules/ra-ui-materialui/src"),
-  },
   // add any other react-admin packages you have
 ];
 
