@@ -25,15 +25,10 @@ jobs:
       - persist_to_workspace:
           root: .
           paths:
-            - package.json
-            - yarn.lock
-            - public
-            - src
-            - index.html
-            - vite.config.ts
-            - docker-compose.yml
-            - Dockerfile
-            - dist
+            - .
+          exclude:
+            - .git/
+            - .circleci/
 
   deploy:
     machine:
@@ -48,6 +43,10 @@ jobs:
           name: Create admin directory on server
           command: |
             ssh deployer@${DEV_SERVER_IP} "mkdir -p /home/deployer/admin"
+      - run:
+          name: Clean up the admin directory on the server
+          command: |
+            ssh deployer@${DEV_SERVER_IP} "rm -rf /home/deployer/admin/*"
       - run:
           name: Copy project files to server
           command: |
@@ -85,4 +84,4 @@ workflows:
             branches:
               only:
                 - main
-                - fix/ssl
+                - deploy-fix
