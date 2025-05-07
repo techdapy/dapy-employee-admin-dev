@@ -12,10 +12,10 @@ jobs:
       - run:
           name: Install dependencies
           command: yarn install
-      - save_cache:
-          key: v1-dependencies-{{ checksum "yarn.lock" }}
-          paths:
-            - ./node_modules
+      # - save_cache:
+      #     key: v1-dependencies-{{ checksum "yarn.lock" }}
+      #     paths:
+      #       - ./node_modules
       # W podejściu deweloperskim budowanie nie jest konieczne, ale zachowujemy dla weryfikacji
       - run:
           name: Build app
