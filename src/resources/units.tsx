@@ -21,6 +21,7 @@ import {
   BooleanInput,
   FunctionField,
   ArrayField,
+  NumberInput,
 } from "react-admin";
 import { useFormContext } from "react-hook-form";
 
@@ -120,6 +121,47 @@ export const UnitCreate = () => {
           <br />
         </Typography>
         <DaySchedulesInput />
+        <SelectInput
+          source="geofenceMode"
+          label="Geolocation Tracking Mode"
+          choices={[
+            { id: "OFF", name: "Off" },
+            { id: "MANUAL", name: "Manual" },
+            { id: "AUTO", name: "Automatic" },
+          ]}
+          defaultValue="OFF"
+          isRequired
+        />
+        <ArrayInput source="locations">
+          <SimpleFormIterator disableReordering>
+            <FunctionField
+              label="Location"
+              render={(record, index) => `New Location`}
+            />
+            <TextInput source="name" label="Location Name" />
+            <TextInput source="address" label="Location Address" />
+            <ArrayInput source="edges" label="Location Edges">
+              <SimpleFormIterator disableReordering>
+                <FunctionField
+                  label="Edge"
+                  render={(record, index) => `New Edge`}
+                />
+                <NumberInput
+                  source="latitude"
+                  label="Latitude"
+                  step={0.000001}
+                  required
+                />
+                <NumberInput
+                  source="longitude"
+                  label="Longitude"
+                  step={0.000001}
+                  required
+                />
+              </SimpleFormIterator>
+            </ArrayInput>
+          </SimpleFormIterator>
+        </ArrayInput>
       </SimpleForm>
     </Create>
   );
@@ -199,6 +241,19 @@ export const UnitShow = () => (
             label="Night Shift"
             render={(record) => (record.isNightShift ? "Yes" : "No")}
           />
+        </Datagrid>
+      </ArrayField>
+
+      <ArrayField source="locations" label="Locations">
+        <Datagrid bulkActionButtons={false} rowClick="">
+          <TextField source="name" label="Location name" />
+          <TextField source="address" label="Location address" />
+          <ArrayField source="edges" label="Edges">
+            <Datagrid bulkActionButtons={false} rowClick="">
+              <TextField source="latitude" label="Latitude" />
+              <TextField source="longitude" label="Longitude" />
+            </Datagrid>
+          </ArrayField>
         </Datagrid>
       </ArrayField>
 
