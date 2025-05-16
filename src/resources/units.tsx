@@ -36,22 +36,22 @@ const unitFilters = [
   </ReferenceInput>,
 ];
 
-export const UnitCreate = () => {
-  const initializeDaySchedules = () => {
-    const days = [];
-    for (let i = 1; i <= 7; i++) {
-      days.push({
-        weekDayIndex: i === 7 ? 0 : i,
-        startTime: 0,
-        endTime: i === 6 || i === 7 ? 0 : 1440,
-        maxTime: i === 6 || i === 7 ? 0 : 1440,
-        maxBreak: 0,
-        isNightShift: false,
-      });
-    }
-    return days;
-  };
+const initializeDaySchedules = () => {
+  const days = [];
+  for (let i = 1; i <= 7; i++) {
+    days.push({
+      weekDayIndex: i === 7 ? 0 : i,
+      startTime: 0,
+      endTime: i === 6 || i === 7 ? 0 : 1440,
+      maxTime: i === 6 || i === 7 ? 0 : 1440,
+      maxBreak: 0,
+      isNightShift: false,
+    });
+  }
+  return days;
+};
 
+export const UnitCreate = () => {
   const DaySchedulesInput = () => {
     const { setValue } = useFormContext();
     useEffect(() => {
@@ -79,11 +79,11 @@ export const UnitCreate = () => {
             source="weekDayIndex"
             style={{ display: "none" }} // Hidden input to carry the numerical value
           />
-          <TextInput source="startTime" label="Shift start time" />
-          <TextInput source="endTime" label="Shift end time" />
-          <TextInput source="maxTime" label="Max shift duration" />
-          <TextInput source="maxBreak" label="Break duration" />
-          <BooleanInput source="isNightShift" label="Night Shift" fullWidth />
+          <TextInput source="startTime" label="Shift start time" required />
+          <TextInput source="endTime" label="Shift end time" required />
+          <TextInput source="maxTime" label="Max shift duration" required />
+          <TextInput source="maxBreak" label="Break duration" required />
+          <BooleanInput source="isNightShift" label="Night Shift" />
         </SimpleFormIterator>
       </ArrayInput>
     );
@@ -121,6 +121,22 @@ export const UnitCreate = () => {
           <br />
         </Typography>
         <DaySchedulesInput />
+        <Typography variant="body2">
+          For each unit, you can create multiple <b>Locations</b> where
+          Employees can log working hours.
+          <br />
+          Each location must have at least three <b>Edges</b>, corresponding to
+          edges of a polygon on the map, repsresenting the area of the location.
+          <br />
+          If you set geolocation tracking mode to <b>Off</b>, the locations are
+          not required and employees can log working hours from anywhere.
+          <br />
+          If you set geolocation tracking mode to <b>Manual</b> or{" "}
+          <b>Automatic</b> , you must also create at least one <b>Location</b>.
+          Without this, Employees will not be able to log working hours.
+          <br />
+          <br />
+        </Typography>
         <SelectInput
           source="geofenceMode"
           label="Geolocation Tracking Mode"
@@ -133,19 +149,27 @@ export const UnitCreate = () => {
           isRequired
         />
         <ArrayInput source="locations">
-          <SimpleFormIterator disableReordering>
-            <FunctionField
-              label="Location"
-              render={(record, index) => `New Location`}
-            />
-            <TextInput source="name" label="Location Name" />
-            <TextInput source="address" label="Location Address" />
-            <ArrayInput source="edges" label="Location Edges">
-              <SimpleFormIterator disableReordering>
-                <FunctionField
-                  label="Edge"
-                  render={(record, index) => `New Edge`}
-                />
+          <SimpleFormIterator
+            disableReordering
+            disableClear
+            getItemLabel={(index) => `Location #${index + 1}`}
+          >
+            <TextInput source="name" label="Location Name" required />
+            <TextInput source="address" label="Location Address" required />
+            <ArrayInput
+              source="edges"
+              label="Location Edges"
+              style={{
+                display: "flex",
+                flexDirection: "row",
+              }}
+            >
+              <SimpleFormIterator
+                disableReordering
+                disableClear
+                inline
+                getItemLabel={(index) => `Edge #${index + 1}`}
+              >
                 <NumberInput
                   source="latitude"
                   label="Latitude"
@@ -185,25 +209,148 @@ export const UnitList = () => (
   </List>
 );
 
-// export const UnitEdit = () => (
-//   <Edit>
-//     <SimpleForm>
-//       <TextInput disabled source="id" />
-//       <ReferenceInput source="companyId" reference="companies">
-//         <SelectInput disabled optionText="name" optionValue="id" />
-//       </ReferenceInput>
-//       <TextInput source="name" />
-//       <SelectInput
-//         disabled
-//         source="type"
-//         choices={[
-//           { id: "personal", name: "Personal" },
-//           { id: "company", name: "Company" },
-//         ]}
-//       />
-//     </SimpleForm>
-//   </Edit>
-// );
+export const UnitEdit = () => (
+  <Edit mutationMode="pessimistic" redirect="list">
+    <SimpleForm>
+      <ReferenceInput source="companyId" reference="companies">
+        <SelectInput optionText="name" optionValue="id" disabled />
+      </ReferenceInput>
+      <TextInput source="name" required />
+      <Typography variant="body2">
+        The <b>shift start</b> and <b>shift end times</b> are expressed in
+        minutes from midnight, e.g. 8:00 AM is 480 minutes, 5:00 PM is 1020
+        minutes.
+        <br />
+        If you mark a shift as a <b>night shift</b>, the <b>shift start</b> must
+        be greater than <b>shift end</b>, e.g. start at 10:00 PM (1320 minutes)
+        and end at 6:00 AM (360 minutes).
+        <br /> The <b>max shift duration</b> and <b>break time</b> are also
+        counted in minutes.
+        <br />
+        <br />
+      </Typography>
+      {/* <DaySchedulesInput /> */}
+      <ArrayInput source="daySchedules">
+        <SimpleFormIterator disableAdd disableRemove disableReordering inline>
+          <FunctionField
+            source="weekDayIndex"
+            label="Day"
+            render={(record) =>
+              [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+              ][record.weekDayIndex]
+            }
+            width={"500px"}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              padding: "0 0 20px 0",
+            }}
+          />
+          <TextInput
+            source="weekDayIndex"
+            style={{ display: "none" }} // Hidden input to carry the numerical value
+          />
+          <NumberInput
+            source="startTime"
+            label="Shift start time"
+            step={1}
+            required
+          />
+          <NumberInput
+            source="endTime"
+            label="Shift end time"
+            step={1}
+            required
+          />
+          <NumberInput
+            source="maxTime"
+            label="Max shift duration"
+            step={1}
+            required
+          />
+          <NumberInput
+            source="maxBreak"
+            label="Break duration"
+            step={1}
+            required
+          />
+          <BooleanInput source="isNightShift" label="Night Shift" />
+        </SimpleFormIterator>
+      </ArrayInput>
+      <Typography variant="body2">
+        For each unit, you can create multiple <b>Locations</b> where Employees
+        can log working hours.
+        <br />
+        Each location must have at least three <b>Edges</b>, corresponding to
+        edges of a polygon on the map, repsresenting the area of the location.
+        <br />
+        If you set geolocation tracking mode to <b>Off</b>, the locations are
+        not required and employees can log working hours from anywhere.
+        <br />
+        If you set geolocation tracking mode to <b>Manual</b> or{" "}
+        <b>Automatic</b> , you must also create at least one <b>Location</b>.
+        Without this, Employees will not be able to log working hours.
+        <br />
+        <br />
+      </Typography>
+      <SelectInput
+        source="geofenceMode"
+        label="Geolocation Tracking Mode"
+        choices={[
+          { id: "OFF", name: "Off" },
+          { id: "MANUAL", name: "Manual" },
+          { id: "AUTO", name: "Automatic" },
+        ]}
+        defaultValue="OFF"
+        isRequired
+      />
+      <ArrayInput source="locations">
+        <SimpleFormIterator
+          getItemLabel={(index) => `Location #${index + 1}`}
+          disableReordering
+          disableClear
+        >
+          <TextInput source="name" label="Location Name" required />
+          <TextInput source="address" label="Location Address" required />
+          <ArrayInput
+            source="edges"
+            style={{
+              display: "flex",
+              flexDirection: "row",
+            }}
+          >
+            <SimpleFormIterator
+              getItemLabel={(index) => `Edge #${index + 1}`}
+              disableReordering
+              disableClear
+              inline
+            >
+              <NumberInput
+                source="latitude"
+                label="Latitude"
+                step={0.000001}
+                required
+              />
+              <NumberInput
+                source="longitude"
+                label="Longitude"
+                step={0.000001}
+                required
+              />
+            </SimpleFormIterator>
+          </ArrayInput>
+        </SimpleFormIterator>
+      </ArrayInput>
+    </SimpleForm>
+  </Edit>
+);
 
 export const UnitShow = () => (
   <Show>

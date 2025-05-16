@@ -10,7 +10,7 @@ import {
 import BusinessIcon from "@mui/icons-material/Business";
 import GroupIcon from "@mui/icons-material/Group";
 import PersonPinCircleOutlined from "@mui/icons-material/PersonPinCircleOutlined";
-import { UnitCreate, UnitList, UnitShow } from "./resources/units";
+import { UnitCreate, UnitList, UnitShow, UnitEdit } from "./resources/units";
 import {
   EmployeeProfileCreate,
   EmployeeProfileEdit,
@@ -33,7 +33,7 @@ export const App = () => (
       name="units"
       create={UnitCreate}
       list={UnitList}
-      // edit={UnitEdit}
+      edit={UnitEdit}
       show={UnitShow}
     />
     <Resource
