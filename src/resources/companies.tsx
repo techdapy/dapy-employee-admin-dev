@@ -37,7 +37,6 @@ export const CompanyShow = () => (
       <ReferenceManyField reference="units" target="companyId" label="Units">
         <Datagrid bulkActionButtons={false}>
           <TextField source="name" />
-          <TextField source="type" />
           <TextField source="id" label="Database ID" />
         </Datagrid>
       </ReferenceManyField>
@@ -46,7 +45,7 @@ export const CompanyShow = () => (
 );
 
 export const CompanyEdit = () => (
-  <Edit>
+  <Edit mutationMode="pessimistic" redirect="list">
     <SimpleForm>
       <TextInput source="name" />
       <TextInput source="identificationNumber" />

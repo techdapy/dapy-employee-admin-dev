@@ -22,6 +22,7 @@ import {
   FunctionField,
   ArrayField,
   NumberInput,
+  DateInput,
 } from "react-admin";
 import { useFormContext } from "react-hook-form";
 
@@ -79,10 +80,38 @@ export const UnitCreate = () => {
             source="weekDayIndex"
             style={{ display: "none" }} // Hidden input to carry the numerical value
           />
-          <TextInput source="startTime" label="Shift start time" required />
-          <TextInput source="endTime" label="Shift end time" required />
-          <TextInput source="maxTime" label="Max shift duration" required />
-          <TextInput source="maxBreak" label="Break duration" required />
+          <NumberInput
+            source="startTime"
+            label="Shift start time"
+            step={1}
+            required
+            min={0}
+            max={1440}
+          />
+          <NumberInput
+            source="endTime"
+            label="Shift end time"
+            step={1}
+            required
+            min={0}
+            max={1440}
+          />
+          <NumberInput
+            source="maxTime"
+            label="Max shift duration"
+            step={1}
+            required
+            min={0}
+            max={1440}
+          />
+          <NumberInput
+            source="maxBreak"
+            label="Break duration"
+            step={1}
+            required
+            min={0}
+            max={1440}
+          />
           <BooleanInput source="isNightShift" label="Night Shift" />
         </SimpleFormIterator>
       </ArrayInput>
@@ -101,12 +130,51 @@ export const UnitCreate = () => {
           />
         </ReferenceInput>
         <TextInput source="name" label="Unit name" required />
-        {/* Hidden input for "type" */}
-        <TextInput
-          source="type"
-          defaultValue={"company"}
-          style={{ display: "none" }}
+        <SelectInput
+          source="billingPeriod"
+          label="Billing Period"
+          choices={[
+            { id: "MONTHLY", name: "Monthly" },
+            { id: "BIWEEKLY", name: "Biweekly" },
+            { id: "WEEKLY", name: "Weekly" },
+            { id: "DAILY", name: "Daily" },
+          ]}
+          defaultValue="MONTHLY"
+          required
+          helperText="The billing period determines how often employees are paid."
         />
+        <DateInput
+          source="currentBillingPeriodStart"
+          label="Billing Period Start Date"
+          required
+          defaultValue={new Date()}
+          helperText="The date when the billing period starts. This is used to calculate the billing cycle."
+        />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+          }}
+        >
+          <NumberInput
+            source="salaryAccessPercentage"
+            label="Salary Access Percentage"
+            defaultValue={0}
+            step={10}
+            min={0}
+            max={50}
+            required
+            helperText="The percentage of the salary that employees can access before the end of the billing cycle."
+          />
+          <Typography
+            variant="body2"
+            style={{ marginLeft: "10px", minWidth: "100px" }}
+          >
+            % of salary
+          </Typography>
+        </div>
+        <br />
         <Typography variant="body2">
           The <b>shift start</b> and <b>shift end times</b> are expressed in
           minutes from midnight, e.g. 8:00 AM is 480 minutes, 5:00 PM is 1020
@@ -175,12 +243,16 @@ export const UnitCreate = () => {
                   label="Latitude"
                   step={0.000001}
                   required
+                  min={-90}
+                  max={90}
                 />
                 <NumberInput
                   source="longitude"
                   label="Longitude"
                   step={0.000001}
                   required
+                  min={-180}
+                  max={180}
                 />
               </SimpleFormIterator>
             </ArrayInput>
@@ -194,16 +266,24 @@ export const UnitCreate = () => {
 export const UnitList = () => (
   <List filters={unitFilters} sort={{ field: "createdAt", order: "DESC" }}>
     <Datagrid>
-      <TextField source="id" />
-      <ReferenceField source="companyId" reference="companies" />
+      {/* <TextField source="id" /> */}
       <TextField source="name" />
-      <TextField source="type" />
-      <DateField source="createdAt" />
-      {/* <Datagrid bulkActionButtons={false}>
-          <TextField source="locations.latitude" label="latitude" />
-          <TextField source="locations.longitude" label="longitude" />
-          <TextField source="locations.radius" />
-        </Datagrid> */}
+      <ReferenceField source="companyId" reference="companies" />
+      <TextField source="billingPeriod" />
+      <DateField
+        source="currentBillingPeriodStart"
+        label="Current billing period start date"
+      />
+      <DateField
+        source="nextBillingPeriodStart"
+        label="Current billing period end date"
+      />
+      <TextField
+        source="salaryAccessPercentage"
+        label="Salary Access Percentage"
+      />
+      <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
+
       <EditButton />
     </Datagrid>
   </List>
@@ -216,6 +296,48 @@ export const UnitEdit = () => (
         <SelectInput optionText="name" optionValue="id" disabled />
       </ReferenceInput>
       <TextInput source="name" required />
+      <SelectInput
+        source="billingPeriod"
+        label="Billing Period"
+        choices={[
+          { id: "MONTHLY", name: "Monthly" },
+          { id: "BIWEEKLY", name: "Biweekly" },
+          { id: "WEEKLY", name: "Weekly" },
+          { id: "DAILY", name: "Daily" },
+        ]}
+        required
+        helperText="The billing period determines how often employees are paid."
+      />
+      <DateInput
+        source="currentBillingPeriodStart"
+        label="Billing Period Start Date"
+        required
+        helperText="The date when the billing period starts. This is used to calculate the billing cycle."
+      />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+        }}
+      >
+        <NumberInput
+          source="salaryAccessPercentage"
+          label="Salary Access Percentage"
+          step={10}
+          min={0}
+          max={50}
+          required
+          helperText="The percentage of the salary that employees can access before the end of the billing cycle."
+        />
+        <Typography
+          variant="body2"
+          style={{ marginLeft: "10px", minWidth: "100px" }}
+        >
+          % of salary
+        </Typography>
+      </div>
+      <br />
       <Typography variant="body2">
         The <b>shift start</b> and <b>shift end times</b> are expressed in
         minutes from midnight, e.g. 8:00 AM is 480 minutes, 5:00 PM is 1020
@@ -262,24 +384,32 @@ export const UnitEdit = () => (
             label="Shift start time"
             step={1}
             required
+            min={0}
+            max={1440}
           />
           <NumberInput
             source="endTime"
             label="Shift end time"
             step={1}
             required
+            min={0}
+            max={1440}
           />
           <NumberInput
             source="maxTime"
             label="Max shift duration"
             step={1}
             required
+            min={0}
+            max={1440}
           />
           <NumberInput
             source="maxBreak"
             label="Break duration"
             step={1}
             required
+            min={0}
+            max={1440}
           />
           <BooleanInput source="isNightShift" label="Night Shift" />
         </SimpleFormIterator>
@@ -337,12 +467,16 @@ export const UnitEdit = () => (
                 label="Latitude"
                 step={0.000001}
                 required
+                min={-90}
+                max={90}
               />
               <NumberInput
                 source="longitude"
                 label="Longitude"
                 step={0.000001}
                 required
+                min={-180}
+                max={180}
               />
             </SimpleFormIterator>
           </ArrayInput>
@@ -358,7 +492,20 @@ export const UnitShow = () => (
       <TextField source="id" />
       <ReferenceField source="companyId" reference="companies" />
       <TextField source="name" />
-      <TextField source="type" />
+      <TextField source="billingPeriod" />
+      <DateField
+        source="currentBillingPeriodStart"
+        label="Current billing period start date"
+      />
+      <DateField
+        source="nextBillingPeriodStart"
+        label="Current billing period end date"
+      />
+      <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
+      <TextField
+        source="salaryAccessPercentage"
+        label="Salary Access Percentage"
+      />
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
 

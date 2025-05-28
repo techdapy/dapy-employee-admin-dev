@@ -144,14 +144,11 @@ export const EmployeeProfileCreate = () => {
         <TextInput required source="firstName" label="First name" />
         <TextInput required source="lastName" label="Last name" />
         <TextInput required source="positionTitle" label="Position name" />
-        <SelectInput
+        <TextInput
           required
           source="status"
-          choices={[
-            { id: "PENDING", name: "Pending" },
-            { id: "ACTIVE", name: "Active" },
-            { id: "INACTIVE", name: "Inactive" },
-          ]}
+          defaultValue={"PENDING"}
+          style={{ display: "none" }}
         />
         <TextInput source="workId" label="Work ID" />
         <TextInput source="workEmail" label="Work e-mail" />
@@ -163,18 +160,12 @@ export const EmployeeProfileCreate = () => {
 };
 
 export const EmployeeProfileEdit = () => (
-  <Edit>
+  <Edit mutationMode="pessimistic" redirect="list">
     <SimpleForm>
       <TextInput disabled source="id" />
+      <TextInput required source="firstName" label="First name" />
+      <TextInput required source="lastName" label="Last name" />
       <TextInput source="positionTitle" label="Position name" />
-      <SelectInput
-        source="status"
-        choices={[
-          { id: "PENDING", name: "Pending" },
-          { id: "ACTIVE", name: "Active" },
-          { id: "INACTIVE", name: "Inactive" },
-        ]}
-      />
       <TextInput source="workId" label="Work ID" />
       <TextInput source="workEmail" label="Work e-mail" />
       <TextInput source="workPhoneNumber" label="Work phone number" />
