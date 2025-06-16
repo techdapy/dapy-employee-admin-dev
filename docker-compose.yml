@@ -18,5 +18,5 @@ services:
       - app-network
 
 networks:
-  app-network:
-    driver: bridge
+  backend_app-network:
+    external: true  # Use existing network created by Traefik

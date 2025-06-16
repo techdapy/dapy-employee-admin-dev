@@ -23,6 +23,9 @@ import {
   ArrayField,
   NumberInput,
   DateInput,
+  number,
+  minValue,
+  maxValue,
 } from "react-admin";
 import { useFormContext } from "react-hook-form";
 
@@ -37,6 +40,8 @@ const unitFilters = [
   </ReferenceInput>,
 ];
 
+const validateOvertime = [number(), minValue(0), maxValue(360)];
+
 const initializeDaySchedules = () => {
   const days = [];
   for (let i = 1; i <= 7; i++) {
@@ -46,6 +51,7 @@ const initializeDaySchedules = () => {
       endTime: i === 6 || i === 7 ? 0 : 1440,
       maxTime: i === 6 || i === 7 ? 0 : 1440,
       maxBreak: 0,
+      maxOvertime: 0,
       isNightShift: false,
     });
   }
@@ -111,6 +117,15 @@ export const UnitCreate = () => {
             required
             min={0}
             max={1440}
+          />
+          <NumberInput
+            source="maxOvertime"
+            label="Allowed overtime"
+            step={1}
+            required
+            min={0}
+            max={360}
+            validate={validateOvertime}
           />
           <BooleanInput source="isNightShift" label="Night Shift" />
         </SimpleFormIterator>
@@ -411,6 +426,15 @@ export const UnitEdit = () => (
             min={0}
             max={1440}
           />
+          <NumberInput
+            source="maxOvertime"
+            label="Allowed overtime"
+            step={1}
+            required
+            min={0}
+            max={360}
+            validate={validateOvertime}
+          />
           <BooleanInput source="isNightShift" label="Night Shift" />
         </SimpleFormIterator>
       </ArrayInput>
@@ -530,6 +554,7 @@ export const UnitShow = () => (
           <TextField source="endTime" label="End time" />
           <TextField source="maxTime" label="Max time" />
           <TextField source="maxBreak" label="Break time" />
+          <TextField source="maxOvertime" label="Allowed overtime" />
           <FunctionField
             source="isNightShift"
             label="Night Shift"
@@ -557,6 +582,8 @@ export const UnitShow = () => (
         label="Employees"
       >
         <Datagrid bulkActionButtons={false}>
+          <TextField source="firstName" label="First name" />
+          <TextField source="lastName" label="Last name" />
           <TextField source="positionTitle" label="Position name" />
           <ReferenceField source="unitId" reference="units" />
           <TextField source="status" />
