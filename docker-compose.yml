@@ -15,7 +15,7 @@ services:
       - traefik.http.routers.dapy_admin.middlewares=admin-stripprefix,ssl-redirect
       - traefik.http.middlewares.ssl-redirect.redirectscheme.scheme=https
     networks:
-      - app-network
+      - backend_app-network
 
 networks:
   backend_app-network:
