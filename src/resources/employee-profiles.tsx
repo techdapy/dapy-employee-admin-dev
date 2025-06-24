@@ -153,7 +153,11 @@ export const EmployeeProfileCreate = () => {
         <TextInput source="workId" label="Work ID" />
         <TextInput source="workEmail" label="Work e-mail" />
         <TextInput source="workPhoneNumber" label="Work phone number" />
-        <NumberInput required source="totalSalary" label="Salary per cycle" />
+        <NumberInput
+          required
+          source="hourlySalary"
+          label="Salary hourly rate"
+        />
       </SimpleForm>
     </Create>
   );
@@ -169,7 +173,7 @@ export const EmployeeProfileEdit = () => (
       <TextInput source="workId" label="Work ID" />
       <TextInput source="workEmail" label="Work e-mail" />
       <TextInput source="workPhoneNumber" label="Work phone number" />
-      <NumberInput source="totalSalary" label="Salary per cycle" />
+      <NumberInput source="hourlySalary" label="Salary hourly rate" />
       <DateInput disabled source="createdAt" />
       <DateInput disabled source="updatedAt" />
     </SimpleForm>
@@ -187,7 +191,7 @@ export const EmployeeProfileShow = () => (
       <TextField source="workId" label="Work ID" />
       <TextField source="workEmail" label="Work e-mail" />
       <TextField source="workPhoneNumber" label="Work phone number" />
-      <TextField source="totalSalary" label="Salary" />
+      <TextField source="hourlySalary" label="Salary hourly rate" />
       <TextField source="dapyEmployeeId" label="Dapy Employee ID" />
       <TextField source="id" label="Database ID" />
       <DateField source="createdAt" showTime />
