@@ -178,7 +178,7 @@ export const UnitCreate = () => {
             defaultValue={0}
             step={10}
             min={0}
-            max={50}
+            max={100}
             required
             helperText="The percentage of the salary that employees can access before the end of the billing cycle."
           />
@@ -341,7 +341,7 @@ export const UnitEdit = () => (
           label="Salary Access Percentage"
           step={10}
           min={0}
-          max={50}
+          max={100}
           required
           helperText="The percentage of the salary that employees can access before the end of the billing cycle."
         />
