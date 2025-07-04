@@ -563,8 +563,16 @@ export const UnitShow = () => (
         </Datagrid>
       </ArrayField>
 
-      <ArrayField source="locations" label="Locations">
-        <Datagrid bulkActionButtons={false} rowClick="">
+      <ArrayField
+        source="locations"
+        label="Locations"
+        emptyText="No locations assigned"
+      >
+        <Datagrid
+          bulkActionButtons={false}
+          rowClick=""
+          empty={<p style={{ fontSize: 12 }}>No locations found</p>}
+        >
           <TextField source="name" label="Location name" />
           <TextField source="address" label="Location address" />
           <ArrayField source="edges" label="Edges">
@@ -581,7 +589,10 @@ export const UnitShow = () => (
         target="unitId"
         label="Employees"
       >
-        <Datagrid bulkActionButtons={false}>
+        <Datagrid
+          bulkActionButtons={false}
+          empty={<p style={{ fontSize: 12 }}>No employees found</p>}
+        >
           <TextField source="firstName" label="First name" />
           <TextField source="lastName" label="Last name" />
           <TextField source="positionTitle" label="Position name" />
