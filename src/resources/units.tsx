@@ -282,23 +282,29 @@ export const UnitList = () => (
   <List filters={unitFilters} sort={{ field: "createdAt", order: "DESC" }}>
     <Datagrid>
       {/* <TextField source="id" /> */}
-      <TextField source="name" />
-      <ReferenceField source="companyId" reference="companies" />
+      <TextField source="name" label="Unit Name" />
+      <ReferenceField
+        source="companyId"
+        reference="companies"
+        label="Company Name"
+      />
       <TextField source="billingPeriod" />
       <DateField
         source="currentBillingPeriodStart"
-        label="Current billing period start date"
+        label="Billing period start"
+        locales="en-NG"
       />
       <DateField
         source="nextBillingPeriodStart"
-        label="Current billing period end date"
+        label="Billing period end"
+        locales="en-NG"
       />
-      <TextField
+      <FunctionField
         source="salaryAccessPercentage"
-        label="Salary Access Percentage"
+        label="Salary Access"
+        render={(record) => `${record.salaryAccessPercentage}%`}
       />
       <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
-
       <EditButton />
     </Datagrid>
   </List>
@@ -513,28 +519,77 @@ export const UnitEdit = () => (
 export const UnitShow = () => (
   <Show>
     <SimpleShowLayout>
-      <TextField source="id" />
-      <ReferenceField source="companyId" reference="companies" />
-      <TextField source="name" />
+      {/* <TextField source="name" label="Unit Name" />
+      <ReferenceField
+        source="companyId"
+        reference="companies"
+        label="Company Name"
+      />
       <TextField source="billingPeriod" />
       <DateField
         source="currentBillingPeriodStart"
         label="Current billing period start date"
+        locales="en-NG"
       />
       <DateField
         source="nextBillingPeriodStart"
         label="Current billing period end date"
+        locales="en-NG"
       />
       <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
-      <TextField
+      <FunctionField
         source="salaryAccessPercentage"
-        label="Salary Access Percentage"
+        label="Salary Access"
+        render={(record) => `${record.salaryAccessPercentage}%`}
       />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-
+      <DateField source="createdAt" locales="en-NG" />
+      <DateField source="updatedAt" locales="en-NG" />
+      <TextField source="id" label="Database ID" /> */}
+      <div
+        style={{
+          display: "flex",
+          gap: 32,
+          alignItems: "flex-start",
+          alignContent: "flex-start",
+          flexWrap: "wrap",
+          flexShrink: 0,
+        }}
+      >
+        <SimpleShowLayout>
+          <TextField source="name" label="Unit Name" />
+          <ReferenceField
+            source="companyId"
+            reference="companies"
+            label="Company Name"
+          />
+          <TextField source="billingPeriod" />
+          <DateField
+            source="currentBillingPeriodStart"
+            label="Current billing period start date"
+            locales="en-NG"
+          />
+          <DateField
+            source="nextBillingPeriodStart"
+            label="Current billing period end date"
+            locales="en-NG"
+          />
+        </SimpleShowLayout>
+        <SimpleShowLayout>
+          <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
+          <FunctionField
+            source="salaryAccessPercentage"
+            label="Salary Access"
+            render={(record) => `${record.salaryAccessPercentage}%`}
+          />
+          <DateField source="createdAt" locales="en-NG" />
+          <DateField source="updatedAt" locales="en-NG" />
+          <TextField source="id" label="Database ID" />
+        </SimpleShowLayout>
+        <div style={{ flexGrow: 2 }}></div>
+      </div>
+      <br />
       <ArrayField source="daySchedules" label="Day Schedules">
-        <Datagrid bulkActionButtons={false} rowClick="">
+        <Datagrid bulkActionButtons={false} rowClick={false}>
           <FunctionField
             source="weekDayIndex"
             label="Day"
@@ -550,19 +605,86 @@ export const UnitShow = () => (
               ][record.weekDayIndex]
             }
           />
-          <TextField source="startTime" label="Start time" />
-          <TextField source="endTime" label="End time" />
-          <TextField source="maxTime" label="Max time" />
-          <TextField source="maxBreak" label="Break time" />
-          <TextField source="maxOvertime" label="Allowed overtime" />
+          <FunctionField
+            source="startTime"
+            label="Shift start time"
+            render={(record) => {
+              if (record.startTime === record.endTime || record.maxTime === 0)
+                return "---";
+              const totalMinutes = record.startTime;
+              const hours24 = Math.floor(totalMinutes / 60);
+              const minutes = totalMinutes % 60;
+              const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+              const ampm = hours24 < 12 ? "AM" : "PM";
+              return `${hours12}:${minutes.toString().padStart(2, "0")} ${ampm}`;
+            }}
+          />
+          <FunctionField
+            source="endTime"
+            label="Shift end time"
+            render={(record) => {
+              if (record.startTime === record.endTime || record.maxTime === 0)
+                return "---";
+              if (record.endTime === 1440) return "11:59 PM";
+              const totalMinutes = record.endTime;
+              const hours24 = Math.floor(totalMinutes / 60);
+              const minutes = totalMinutes % 60;
+              const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+              const ampm = hours24 < 12 ? "AM" : "PM";
+              return `${hours12}:${minutes.toString().padStart(2, "0")} ${ampm}`;
+            }}
+          />
+          <FunctionField
+            source="maxTime"
+            label="Max shift duration"
+            render={(record) => {
+              if (record.startTime === record.endTime || record.maxTime === 0)
+                return "---";
+              const hours = Math.floor(record.maxTime / 60);
+              const minutes = record.maxTime % 60;
+              return hours > 0
+                ? `${hours} hrs` + (minutes > 0 ? ` ${minutes} min` : "")
+                : `${minutes} min`;
+            }}
+          />
+          <FunctionField
+            source="maxBreak"
+            label="Break time"
+            render={(record) => {
+              if (record.startTime === record.endTime || record.maxTime === 0)
+                return "---";
+              const hours = Math.floor(record.maxBreak / 60);
+              const minutes = record.maxBreak % 60;
+              return hours > 0
+                ? `${hours} hrs` + (minutes > 0 ? ` ${minutes} min` : "")
+                : `${minutes} min`;
+            }}
+          />
+          <FunctionField
+            source="maxOvertime"
+            label="Allowed overtime"
+            render={(record) => {
+              if (record.startTime === record.endTime || record.maxTime === 0)
+                return "---";
+              const hours = Math.floor(record.maxOvertime / 60);
+              const minutes = record.maxOvertime % 60;
+              return hours > 0
+                ? `${hours} hrs` + (minutes > 0 ? ` ${minutes} min` : "")
+                : `${minutes} min`;
+            }}
+          />
           <FunctionField
             source="isNightShift"
             label="Night Shift"
-            render={(record) => (record.isNightShift ? "Yes" : "No")}
+            render={(record) => {
+              if (record.startTime === record.endTime || record.maxTime === 0)
+                return "---";
+              return record.isNightShift ? "Yes" : "No";
+            }}
           />
         </Datagrid>
       </ArrayField>
-
+      <br />
       <ArrayField
         source="locations"
         label="Locations"
@@ -583,7 +705,7 @@ export const UnitShow = () => (
           </ArrayField>
         </Datagrid>
       </ArrayField>
-
+      <br />
       <ReferenceManyField
         reference="employee-profiles"
         target="unitId"
@@ -601,7 +723,7 @@ export const UnitShow = () => (
           <TextField source="workId" label="Work ID" />
           <TextField source="workEmail" label="Work e-mail" />
           <TextField source="workPhoneNumber" label="Work phone number" />
-          <DateField source="createdAt" />
+          <DateField source="createdAt" locales="en-NG" />
         </Datagrid>
       </ReferenceManyField>
     </SimpleShowLayout>

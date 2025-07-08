@@ -89,12 +89,12 @@ export const EmployeeProfileList = () => (
       <TextField source="firstName" label="First name" />
       <TextField source="lastName" label="Last name" />
       <TextField source="positionTitle" label="Position" />
-      <ReferenceField source="unitId" reference="units" />
-      <TextField source="status" />
+      <ReferenceField source="unitId" reference="units" label="Unit Name" />
+      <TextField source="status" label="Dapy app status" />
       <TextField source="workId" label="Work ID" />
       <TextField source="workEmail" label="Work e-mail" />
       <TextField source="workPhoneNumber" label="Work phone number" />
-      <DateField source="createdAt" />
+      <DateField source="createdAt" locales="en-NG" />
       <EditButton />
     </Datagrid>
   </List>
@@ -183,19 +183,28 @@ export const EmployeeProfileEdit = () => (
 export const EmployeeProfileShow = () => (
   <Show>
     <SimpleShowLayout>
-      <TextField source="firstName" label="First name" />
-      <TextField source="lastName" label="Last name" />
-      <TextField source="positionTitle" label="Position name" />
-      <ReferenceField source="unitId" reference="units" />
-      <TextField source="status" />
-      <TextField source="workId" label="Work ID" />
-      <TextField source="workEmail" label="Work e-mail" />
-      <TextField source="workPhoneNumber" label="Work phone number" />
-      <TextField source="hourlySalary" label="Salary hourly rate" />
-      <TextField source="dapyEmployeeId" label="Dapy Employee ID" />
-      <TextField source="id" label="Database ID" />
-      <DateField source="createdAt" showTime />
-      <DateField source="updatedAt" showTime label="Last updated at" />
+      <div style={{ display: "flex", gap: 32 }}>
+        <SimpleShowLayout>
+          <TextField source="firstName" label="First name" />
+          <TextField source="lastName" label="Last name" />
+          <TextField source="positionTitle" label="Position name" />
+          <ReferenceField source="unitId" reference="units" />
+        </SimpleShowLayout>
+        <SimpleShowLayout>
+          <TextField source="status" />
+          <TextField source="workId" label="Work ID" />
+          <TextField source="workEmail" label="Work e-mail" />
+          <TextField source="workPhoneNumber" label="Work phone number" />
+          <TextField source="hourlySalary" label="Salary hourly rate" />
+        </SimpleShowLayout>
+        <SimpleShowLayout>
+          <TextField source="dapyEmployeeId" label="Dapy Employee ID" />
+          <TextField source="id" label="Database ID" />
+          <DateField source="createdAt" showTime />
+          <DateField source="updatedAt" showTime label="Last updated at" />
+        </SimpleShowLayout>
+        <div style={{ flexGrow: 2 }}></div>
+      </div>
     </SimpleShowLayout>
   </Show>
 );

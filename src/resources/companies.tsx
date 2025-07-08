@@ -1,3 +1,4 @@
+import { Typography } from "@mui/material";
 import {
   List,
   Datagrid,
@@ -12,6 +13,7 @@ import {
   Show,
   SimpleShowLayout,
   ReferenceManyField,
+  FunctionField,
 } from "react-admin";
 
 function validateAddress(value: string) {
@@ -40,10 +42,10 @@ function checkForLinesLimit(value: string) {
 export const CompanyList = () => (
   <List>
     <Datagrid sort={{ field: "createdAt", order: "DESC" }}>
-      <TextField source="name" />
+      <TextField source="name" label="Company Name" />
       <TextField source="address" />
       <TextField source="identificationNumber" />
-      <DateField source="createdAt" />
+      <DateField source="createdAt" locales="en-NG" />
       <EditButton />
     </Datagrid>
   </List>
@@ -52,16 +54,51 @@ export const CompanyList = () => (
 export const CompanyShow = () => (
   <Show>
     <SimpleShowLayout>
-      <TextField source="name" />
-      <TextField source="address" />
-      <TextField source="identificationNumber" />
-      <TextField source="id" label="Database ID" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <ReferenceManyField reference="units" target="companyId" label="Units">
-        <Datagrid bulkActionButtons={false}>
-          <TextField source="name" />
+      <div
+        style={{
+          display: "flex",
+          gap: 32,
+          alignItems: "flex-start",
+          alignContent: "flex-start",
+          flexWrap: "wrap",
+          flexShrink: 0,
+        }}
+      >
+        <SimpleShowLayout>
+          <TextField source="name" label="Company Name" />
+          <TextField source="address" />
+          <TextField source="identificationNumber" />
+        </SimpleShowLayout>
+        <SimpleShowLayout>
           <TextField source="id" label="Database ID" />
+          <DateField source="createdAt" locales="en-NG" />
+          <DateField source="updatedAt" locales="en-NG" />
+        </SimpleShowLayout>
+        <div style={{ flexGrow: 2 }}></div>
+      </div>
+      <Typography variant="h6" sx={{ fontWeight: "bold", pt: 2, pl: 1 }}>
+        Units
+      </Typography>
+      <ReferenceManyField reference="units" target="companyId" label={false}>
+        <Datagrid bulkActionButtons={false}>
+          <TextField source="name" label="Unit name" />
+          <TextField source="billingPeriod" />
+          <DateField
+            source="currentBillingPeriodStart"
+            label="Current billing period start date"
+            locales="en-NG"
+          />
+          <DateField
+            source="nextBillingPeriodStart"
+            label="Current billing period end date"
+            locales="en-NG"
+          />
+          <FunctionField
+            source="salaryAccessPercentage"
+            label="Salary Access"
+            render={(record) => `${record.salaryAccessPercentage}%`}
+          />
+          <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
         </Datagrid>
       </ReferenceManyField>
     </SimpleShowLayout>
@@ -71,7 +108,7 @@ export const CompanyShow = () => (
 export const CompanyEdit = () => (
   <Edit mutationMode="pessimistic" redirect="list">
     <SimpleForm>
-      <TextInput source="name" required />
+      <TextInput source="name" required label="Copmany name" />
       <TextInput
         source="address"
         validate={validateAddress}
@@ -90,7 +127,7 @@ export const CompanyEdit = () => (
 export const CompanyCreate = () => (
   <Create redirect="list">
     <SimpleForm>
-      <TextInput source="name" required />
+      <TextInput source="name" required label="Company Name" />
       <TextInput
         source="address"
         validate={validateAddress}
