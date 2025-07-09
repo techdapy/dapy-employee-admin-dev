@@ -90,6 +90,14 @@ export const EmployeeProfileList = () => (
       <TextField source="lastName" label="Last name" />
       <TextField source="positionTitle" label="Position" />
       <ReferenceField source="unitId" reference="units" label="Unit Name" />
+      <ReferenceField
+        source="unitId"
+        reference="units"
+        label="Geofence Mode"
+        link={false}
+      >
+        <TextField source="geofenceMode" />
+      </ReferenceField>
       <TextField source="status" label="Dapy app status" />
       <TextField source="workId" label="Work ID" />
       <TextField source="workEmail" label="Work e-mail" />
