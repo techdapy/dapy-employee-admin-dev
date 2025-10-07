@@ -1,3 +1,4 @@
+import { Typography } from "@mui/material";
 import {
   List,
   Datagrid,
@@ -12,15 +13,39 @@ import {
   Show,
   SimpleShowLayout,
   ReferenceManyField,
+  FunctionField,
 } from "react-admin";
+
+function validateAddress(value: string) {
+  if (!value || value.trim() === "") {
+    return "Address cannot be empty";
+  }
+  const split = value.split("\n");
+  if (split.length > 3) {
+    return "Address must not exceed 3 lines";
+  }
+  if (split.some((line) => line.length > 60)) {
+    return "Each line of the address must not exceed 60 characters. Please split it into up to 3 lines.";
+  }
+  return undefined;
+}
+
+function checkForLinesLimit(value: string) {
+  const lastChar = value.slice(-1);
+  const split = value.split("\n");
+  if (lastChar === "\n" && split.length > 3) {
+    value = value.slice(0, -1);
+  }
+  return value;
+}
 
 export const CompanyList = () => (
   <List>
     <Datagrid sort={{ field: "createdAt", order: "DESC" }}>
-      <TextField source="name" />
+      <TextField source="name" label="Company Name" />
+      <TextField source="address" />
       <TextField source="identificationNumber" />
-      <TextField source="id" label="Database ID" />
-      <DateField source="createdAt" />
+      <DateField source="createdAt" locales="en-NG" />
       <EditButton />
     </Datagrid>
   </List>
@@ -29,16 +54,51 @@ export const CompanyList = () => (
 export const CompanyShow = () => (
   <Show>
     <SimpleShowLayout>
-      <TextField source="name" />
-      <TextField source="identificationNumber" />
-      <TextField source="id" label="Database ID" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <ReferenceManyField reference="units" target="companyId" label="Units">
-        <Datagrid bulkActionButtons={false}>
-          <TextField source="name" />
-          <TextField source="type" />
+      <div
+        style={{
+          display: "flex",
+          gap: 32,
+          alignItems: "flex-start",
+          alignContent: "flex-start",
+          flexWrap: "wrap",
+          flexShrink: 0,
+        }}
+      >
+        <SimpleShowLayout>
+          <TextField source="name" label="Company Name" />
+          <TextField source="address" />
+          <TextField source="identificationNumber" />
+        </SimpleShowLayout>
+        <SimpleShowLayout>
           <TextField source="id" label="Database ID" />
+          <DateField source="createdAt" locales="en-NG" />
+          <DateField source="updatedAt" locales="en-NG" />
+        </SimpleShowLayout>
+        <div style={{ flexGrow: 2 }}></div>
+      </div>
+      <Typography variant="h6" sx={{ fontWeight: "bold", pt: 2, pl: 1 }}>
+        Units
+      </Typography>
+      <ReferenceManyField reference="units" target="companyId" label={false}>
+        <Datagrid bulkActionButtons={false}>
+          <TextField source="name" label="Unit name" />
+          <TextField source="billingPeriod" />
+          <DateField
+            source="currentBillingPeriodStart"
+            label="Current billing period start date"
+            locales="en-NG"
+          />
+          <DateField
+            source="nextBillingPeriodStart"
+            label="Current billing period end date"
+            locales="en-NG"
+          />
+          <FunctionField
+            source="salaryAccessPercentage"
+            label="Salary Access"
+            render={(record) => `${record.salaryAccessPercentage}%`}
+          />
+          <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
         </Datagrid>
       </ReferenceManyField>
     </SimpleShowLayout>
@@ -46,10 +106,18 @@ export const CompanyShow = () => (
 );
 
 export const CompanyEdit = () => (
-  <Edit>
+  <Edit mutationMode="pessimistic" redirect="list">
     <SimpleForm>
-      <TextInput source="name" />
-      <TextInput source="identificationNumber" />
+      <TextInput source="name" required label="Copmany name" />
+      <TextInput
+        source="address"
+        validate={validateAddress}
+        multiline
+        maxRows={3}
+        parse={checkForLinesLimit}
+        required
+      />
+      <TextInput source="identificationNumber" required />
       <TextInput disabled source="id" label="Database ID" />
       <DateInput disabled source="createdAt" />
     </SimpleForm>
@@ -59,8 +127,16 @@ export const CompanyEdit = () => (
 export const CompanyCreate = () => (
   <Create redirect="list">
     <SimpleForm>
-      <TextInput source="name" />
-      <TextInput source="identificationNumber" />
+      <TextInput source="name" required label="Company Name" />
+      <TextInput
+        source="address"
+        validate={validateAddress}
+        multiline
+        maxRows={3}
+        parse={checkForLinesLimit}
+        required
+      />
+      <TextInput source="identificationNumber" required />
     </SimpleForm>
   </Create>
 );

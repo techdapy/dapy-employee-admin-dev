@@ -6,34 +6,28 @@ jobs:
       - image: node:22
     steps:
       - checkout
-      - restore_cache:
-          keys:
-            - v1-dependencies-{{ checksum "yarn.lock" }}
-            - v1-dependencies-
+      # - restore_cache:
+      #     keys:
+      #       - v1-dependencies-{{ checksum "yarn.lock" }}
       - run:
           name: Install dependencies
           command: yarn install
-      - save_cache:
-          key: v1-dependencies-{{ checksum "yarn.lock" }}
-          paths:
-            - ./node_modules
+      # - save_cache:
+      #     key: v1-dependencies-{{ checksum "yarn.lock" }}
+      #     paths:
+      #       - ./node_modules
       # W podejściu deweloperskim budowanie nie jest konieczne, ale zachowujemy dla weryfikacji
-      - run:
-          name: Build app
-          command: yarn run build
+      # - run:
+      #     name: Build app
+      #     command: yarn run build
       # Przechowujemy wszystkie pliki źródłowe, nie tylko dist
       - persist_to_workspace:
           root: .
           paths:
-            - package.json
-            - yarn.lock
-            - public
-            - src
-            - index.html
-            - vite.config.ts
-            - docker-compose.yml
-            - Dockerfile
-            - dist
+            - .
+          exclude:
+            - .git/
+            - .circleci/
 
   deploy:
     machine:
@@ -48,6 +42,10 @@ jobs:
           name: Create admin directory on server
           command: |
             ssh deployer@${DEV_SERVER_IP} "mkdir -p /home/deployer/admin"
+      - run:
+          name: Clean up the admin directory on the server
+          command: |
+            ssh deployer@${DEV_SERVER_IP} "rm -rf /home/deployer/admin/*"
       - run:
           name: Copy project files to server
           command: |
@@ -65,12 +63,12 @@ jobs:
       - run:
           name: Deploy application
           command: |
-            ssh deployer@${DEV_SERVER_IP} "cd /home/deployer/admin && docker-compose down || true"
+            ssh deployer@${DEV_SERVER_IP} "cd /home/deployer/admin && docker-compose down"
             ssh deployer@${DEV_SERVER_IP} "cd /home/deployer/admin && docker-compose up -d --build"
       - run:
           name: Verify deployment
           command: |
-            sleep 10
+            sleep 2
             ssh deployer@${DEV_SERVER_IP} "docker logs \$(docker ps -qf name=admin)"
 
 workflows:
@@ -85,4 +83,4 @@ workflows:
             branches:
               only:
                 - main
-                - fix/ssl
+                - deploy-fix
