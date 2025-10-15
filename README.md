@@ -5,7 +5,7 @@
 Install the application dependencies by running:
 
 ```sh
-npm install
+yarn install
 ```
 
 ## Development
@@ -23,4 +23,3 @@ Build the application in production mode by running:
 ```sh
 npm run build
 ```
-
