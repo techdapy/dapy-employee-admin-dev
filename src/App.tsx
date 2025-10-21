@@ -17,9 +17,10 @@ import {
   EmployeeProfileList,
   EmployeeProfileShow,
 } from "./resources/employee-profiles";
+import Dashboard from "./resources/dashboard";
 
 export const App = () => (
-  <Admin dataProvider={dataProvider} authProvider={authProvider}>
+  <Admin dataProvider={dataProvider} authProvider={authProvider} dashboard={Dashboard}>
     <Resource
       icon={BusinessIcon}
       name="companies"
