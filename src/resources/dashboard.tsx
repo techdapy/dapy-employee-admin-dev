@@ -5,7 +5,6 @@ import {
   CardContent,
   Typography,
   TextField,
-  InputAdornment,
   List,
   ListItem,
   ListItemAvatar,
@@ -19,11 +18,9 @@ import {
   Error,
   Home,
   Description,
-  Search,
   AccessTime,
   ErrorOutline,
 } from "@mui/icons-material";
-import SearchIcon from "@mui/icons-material/Search";
 
 const Dashboard = () => {
   // Statistics Data
@@ -99,7 +96,7 @@ const Dashboard = () => {
         <TextField
           placeholder="Search"
           variant="outlined"
-          fullWidth
+          fullwidth
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -170,9 +167,6 @@ const Dashboard = () => {
                 size="small"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                slots={{
-                    input: "input", 
-                }}
                 sx={{
                     mb: 2,
                     width: "30%",
@@ -209,7 +203,7 @@ const Dashboard = () => {
                   </ListItem>
                   {index < filteredActivities.length - 1 && <Divider />}
                 </React.Fragment>
-              ))
+              )) 
             ) : (
               <Typography
                 variant="body2"
