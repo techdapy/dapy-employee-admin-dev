@@ -141,7 +141,6 @@ export const CompanyEdit = () => (
       <BooleanInput
         source="isGlobalEmployeeBenefitActive"
         label="Global Employee Benefit"
-        required
       />
       <NumberInput
         source="globalEmployeeBenefitRate"
@@ -170,7 +169,6 @@ export const CompanyCreate = () => (
       <BooleanInput
         source="isGlobalEmployeeBenefitActive"
         label="Global Employee Benefit"
-        required
       />
       <NumberInput
         source="globalEmployeeBenefitRate"
