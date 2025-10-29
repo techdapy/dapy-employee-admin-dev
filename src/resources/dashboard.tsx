@@ -21,6 +21,10 @@ import {
   AccessTime,
   ErrorOutline,
 } from "@mui/icons-material";
+import { ChartContainer } from '@mui/x-charts/ChartContainer';
+import { BarPlot } from '@mui/x-charts/BarChart';
+import { ChartsXAxis } from '@mui/x-charts/ChartsXAxis';
+import { ChartsYAxis } from '@mui/x-charts/ChartsYAxis';
 
 const Dashboard = () => {
   // Statistics Data
@@ -89,6 +93,18 @@ const Dashboard = () => {
     (a.name + " " + a.message).toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  //Chart data
+  const currentDate = new Date();
+  const currentYear = currentDate.getFullYear();
+  currentDate.setMonth(currentDate.getMonth()-1);
+  const previousMonth = currentDate.toLocaleString('default', { month: 'long' });
+
+  const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+  const monthTotalWithdrawals = [400, 300, 200, 500];
+
+  const months = ['Jan', 'Feb', 'Mar', 'April', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const yearTotalWithdrawals = [2400, 3300, 35200, 345500, 23400, 45600, 67800, 89000, 123400, 234500, 0, 0];
+
   return (
     <Box sx={{ p: 2 }} title="Dashboard">
 
@@ -131,12 +147,83 @@ const Dashboard = () => {
         ))}
       </Grid>
 
+      {/* Charts */}
+      <Box sx={{ mb: 4, width: '100%', display:"flex", justifyContent:"space-between" }}>
+        <Card 
+          sx={{ 
+            borderRadius: 1, 
+            boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
+            width: '48%'
+          }}
+        >
+            <Typography variant="h6" fontWeight="bold" mb={2} sx={{ pl: 2, pt:2 }}>
+              {previousMonth + ', ' + currentYear} Withdrawal Overview.
+            </Typography>
+            <Divider sx={{ mb: 2, mt: 2 }} />
+            <ChartContainer
+              width={500}
+              height={600}
+              series={[
+                {
+                  type: 'bar',
+                  label: 'Withdrawals',
+                  data: monthTotalWithdrawals,
+                  valueFormatter: (v) => `${v}`,
+                },
+              ]}
+              xAxis={[{ scaleType: 'band', data: weeks }]}
+              yAxis={[{ label: 'Amount' }]}
+              sx={{ width: '100%' }}
+            >
+              <BarPlot />
+              <ChartsXAxis />
+              <ChartsYAxis />
+            </ChartContainer>
+        </Card>
+
+        <Card 
+          sx={{ 
+            borderRadius: 1, 
+            boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
+            width: '48%'
+          }}
+        >
+          <CardContent>
+            <Typography variant="h6" fontWeight="bold" mb={2}>
+              {currentYear} Withdrawal Overview.
+            </Typography>
+            <Divider sx={{ mb: 2, mt: 2 }} />
+            <ChartContainer
+              width={500}
+              height={600}
+              series={[
+                {
+                  type: 'bar',
+                  label: 'Withdrawals',
+                  data: yearTotalWithdrawals,
+                  valueFormatter: (v) => `${v}`,
+                  color: '#1976d2',
+                },
+              ]}
+              xAxis={[{ scaleType: 'band', data: months }]}
+              yAxis={[{ label: 'Amount' }]}
+              sx={{ width: '100%' }}
+            >
+              <BarPlot />
+              <ChartsXAxis />
+              <ChartsYAxis />
+            </ChartContainer>
+          </CardContent>
+        </Card>
+      </Box>
+
       {/* Activities Section */}
       <Card sx={{ borderRadius: 1, boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
         <CardContent>
           <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
             Activities
           </Typography>
+          <Divider sx={{ mb: 2 }} />
 
           {/* Search filter for activities */}
           <TextField
