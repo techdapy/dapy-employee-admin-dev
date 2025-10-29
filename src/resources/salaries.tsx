@@ -18,7 +18,7 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import FilterListIcon from "@mui/icons-material/FilterList";
-import FileCopyIcon from "@mui/icons-material/FileCopy";
+// import FileCopyIcon from "@mui/icons-material/FileCopy";
 
 export const SalaryList = () => (
   <List 
