@@ -189,6 +189,30 @@ export const UnitCreate = () => {
             % of salary
           </Typography>
         </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+          }}
+        >
+          <NumberInput
+            source="employeeBenefitPercentage"
+            label="Employee Benefit Percentage"
+            defaultValue={0}
+            step={10}
+            min={0}
+            max={100}
+            required
+            helperText="The percentage of Salary Advance fees that will be covered by the Company for all Employees in this Unit."
+          />
+          <Typography
+            variant="body2"
+            style={{ marginLeft: "10px", minWidth: "100px" }}
+          >
+            % of fees
+          </Typography>
+        </div>
         <br />
         <Typography variant="body2">
           The <b>shift start</b> and <b>shift end times</b> are expressed in
@@ -304,6 +328,11 @@ export const UnitList = () => (
         label="Salary Access"
         render={(record) => `${record.salaryAccessPercentage}%`}
       />
+      <FunctionField
+        source="employeeBenefitPercentage"
+        label="Employee Benefit"
+        render={(record) => `${record.employeeBenefitPercentage}%`}
+      />
       <TextField source="geofenceMode" label="Geolocation Tracking Mode" />
       <EditButton />
     </Datagrid>
@@ -356,6 +385,30 @@ export const UnitEdit = () => (
           style={{ marginLeft: "10px", minWidth: "100px" }}
         >
           % of salary
+        </Typography>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+        }}
+      >
+        <NumberInput
+          source="employeeBenefitPercentage"
+          label="Employee Benefit Percentage"
+          defaultValue={0}
+          step={10}
+          min={0}
+          max={100}
+          required
+          helperText="The percentage of Salary Advance fees that will be covered by the Company for all Employees in this Unit."
+        />
+        <Typography
+          variant="body2"
+          style={{ marginLeft: "10px", minWidth: "100px" }}
+        >
+          % of fees
         </Typography>
       </div>
       <br />
@@ -580,6 +633,11 @@ export const UnitShow = () => (
             source="salaryAccessPercentage"
             label="Salary Access"
             render={(record) => `${record.salaryAccessPercentage}%`}
+          />
+          <FunctionField
+            source="employeeBenefitPercentage"
+            label="Employee Benefit Percentage"
+            render={(record) => `${record.employeeBenefitPercentage}%`}
           />
           <DateField source="createdAt" locales="en-NG" />
           <DateField source="updatedAt" locales="en-NG" />

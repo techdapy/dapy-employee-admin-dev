@@ -14,6 +14,10 @@ import {
   SimpleShowLayout,
   ReferenceManyField,
   FunctionField,
+  BooleanField,
+  BooleanInput,
+  NumberField,
+  NumberInput,
 } from "react-admin";
 
 function validateAddress(value: string) {
@@ -45,6 +49,14 @@ export const CompanyList = () => (
       <TextField source="name" label="Company Name" />
       <TextField source="address" />
       <TextField source="identificationNumber" />
+      <BooleanField
+        source="isGlobalEmployeeBenefitActive"
+        label="Global Employee Benefit"
+      />
+      <NumberField
+        source="globalEmployeeBenefitRate"
+        label="Global Employee Benefit Rate (₦)"
+      />
       <DateField source="createdAt" locales="en-NG" />
       <EditButton />
     </Datagrid>
@@ -68,6 +80,14 @@ export const CompanyShow = () => (
           <TextField source="name" label="Company Name" />
           <TextField source="address" />
           <TextField source="identificationNumber" />
+          <BooleanField
+            source="isGlobalEmployeeBenefitActive"
+            label="Global Employee Benefit"
+          />
+          <NumberField
+            source="globalEmployeeBenefitRate"
+            label="Global Employee Benefit Rate (₦)"
+          />
         </SimpleShowLayout>
         <SimpleShowLayout>
           <TextField source="id" label="Database ID" />
@@ -118,6 +138,15 @@ export const CompanyEdit = () => (
         required
       />
       <TextInput source="identificationNumber" required />
+      <BooleanInput
+        source="isGlobalEmployeeBenefitActive"
+        label="Global Employee Benefit"
+      />
+      <NumberInput
+        source="globalEmployeeBenefitRate"
+        label="Global Employee Benefit Rate (₦)"
+        required
+      />
       <TextInput disabled source="id" label="Database ID" />
       <DateInput disabled source="createdAt" />
     </SimpleForm>
@@ -137,6 +166,15 @@ export const CompanyCreate = () => (
         required
       />
       <TextInput source="identificationNumber" required />
+      <BooleanInput
+        source="isGlobalEmployeeBenefitActive"
+        label="Global Employee Benefit"
+      />
+      <NumberInput
+        source="globalEmployeeBenefitRate"
+        label="Global Employee Benefit Rate (₦)"
+        required
+      />
     </SimpleForm>
   </Create>
 );

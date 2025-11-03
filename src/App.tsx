@@ -9,6 +9,7 @@ import {
 } from "./resources/companies";
 import BusinessIcon from "@mui/icons-material/Business";
 import GroupIcon from "@mui/icons-material/Group";
+import MoneyIcon from "@mui/icons-material/Money";
 import PersonPinCircleOutlined from "@mui/icons-material/PersonPinCircleOutlined";
 import { UnitCreate, UnitList, UnitShow, UnitEdit } from "./resources/units";
 import {
@@ -18,9 +19,15 @@ import {
   EmployeeProfileShow,
 } from "./resources/employee-profiles";
 import Dashboard from "./resources/dashboard";
+import {SalaryList} from "./resources/salaries";
+import { AdminTheme } from './admin-theme'
 
 export const App = () => (
-  <Admin dataProvider={dataProvider} authProvider={authProvider} dashboard={Dashboard}>
+  <Admin 
+    dataProvider={dataProvider} 
+    authProvider={authProvider} 
+    dashboard={Dashboard}
+    theme={AdminTheme}>
     <Resource
       icon={BusinessIcon}
       name="companies"
@@ -45,6 +52,11 @@ export const App = () => (
       edit={EmployeeProfileEdit}
       show={EmployeeProfileShow}
       create={EmployeeProfileCreate}
+    />
+    <Resource
+      name="salaries"
+      list={SalaryList}
+      icon={MoneyIcon}
     />
   </Admin>
 );

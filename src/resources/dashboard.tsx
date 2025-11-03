@@ -90,29 +90,11 @@ const Dashboard = () => {
   );
 
   return (
-    <Box sx={{ mt: 3 }}>
-      {/* Search Bar for Dashboard */}
-      {/* <Box sx={{ mb: 3 }}>
-        <TextField
-          placeholder="Search"
-          variant="outlined"
-          fullwidth
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Search sx={{ color: "text.secondary" }} />
-              </InputAdornment>
-            ),
-          }}
-          sx={{
-            borderRadius: 3,
-            backgroundColor: "#fff",
-            "& .MuiOutlinedInput-root": {
-              borderRadius: 3,
-            },
-          }}
-        />
-      </Box> */}
+    <Box sx={{ p: 2 }} title="Dashboard">
+
+      <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
+        Company Name
+      </Typography>
 
       {/* Statistics */}
       <Grid container spacing={2} sx={{ mb: 3 }}>
@@ -120,19 +102,15 @@ const Dashboard = () => {
           <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.label}>
             <Card
               sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "flex-start",
                 p: 2,
-                borderRadius: 3,
+                borderRadius: 1,
                 boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
               }}
             >
               <Box
                 sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  display: "grid",
+                  alignItems: "left",
                   width: 40,
                   height: 40,
                   mr: 2,
@@ -154,7 +132,7 @@ const Dashboard = () => {
       </Grid>
 
       {/* Activities Section */}
-      <Card sx={{ borderRadius: 3, boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
+      <Card sx={{ borderRadius: 1, boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
         <CardContent>
           <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
             Activities
