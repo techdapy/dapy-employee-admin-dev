@@ -148,44 +148,52 @@ const Dashboard = () => {
       </Grid>
 
       {/* Charts */}
-      <Box sx={{ mb: 4, width: '100%', display:"flex", justifyContent:"space-between" }}>
+      <Box sx={{ mb: 4, width: '100%'}}>
         <Card 
           sx={{ 
             borderRadius: 1, 
             boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
-            width: '48%'
+            mb:3
           }}
         >
             <Typography variant="h6" fontWeight="bold" mb={2} sx={{ pl: 2, pt:2 }}>
               {previousMonth + ', ' + currentYear} Withdrawal Overview.
             </Typography>
             <Divider sx={{ mb: 2, mt: 2 }} />
-            <ChartContainer
-              width={500}
-              height={600}
-              series={[
-                {
-                  type: 'bar',
-                  label: 'Withdrawals',
-                  data: monthTotalWithdrawals,
-                  valueFormatter: (v) => `${v}`,
-                },
-              ]}
-              xAxis={[{ scaleType: 'band', data: weeks }]}
-              yAxis={[{ label: 'Amount' }]}
-              sx={{ width: '100%' }}
-            >
-              <BarPlot />
-              <ChartsXAxis />
-              <ChartsYAxis />
-            </ChartContainer>
+            <Box sx={{ display:"flex", justifyContent:"space-between" }}>
+              <Box sx={{ width: '60%' }}>
+                <ChartContainer
+                  width={650}
+                  height={600}
+                  series={[
+                    {
+                      type: 'bar',
+                      label: 'Withdrawals',
+                      data: monthTotalWithdrawals,
+                      valueFormatter: (v) => `${v}`,
+                    },
+                  ]}
+                  xAxis={[{ scaleType: 'band', data: weeks }]}
+                  yAxis={[{ label: 'Amount' }]}
+                  sx={{ width: '100%' }}
+                >
+                  <BarPlot />
+                  <ChartsXAxis />
+                  <ChartsYAxis />
+                </ChartContainer>
+              </Box>
+              <Box sx={{ width: '38%' }}>
+                <Typography>Chart decsription</Typography>
+              </Box>
+            </Box>
+            
         </Card>
 
         <Card 
           sx={{ 
             borderRadius: 1, 
             boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
-            width: '48%'
+            width: '100%'
           }}
         >
           <CardContent>
@@ -194,7 +202,7 @@ const Dashboard = () => {
             </Typography>
             <Divider sx={{ mb: 2, mt: 2 }} />
             <ChartContainer
-              width={500}
+              width={1000}
               height={600}
               series={[
                 {
