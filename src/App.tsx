@@ -1,4 +1,4 @@
-import { Admin, Resource } from "react-admin";
+import { Admin, Resource, CustomRoutes } from "react-admin";
 import { authProvider } from "./auth-provider";
 import { dataProvider } from "./data-provider";
 import {
@@ -21,14 +21,17 @@ import {
 import Dashboard from "./resources/dashboard";
 import { SalaryList } from "./resources/salaries";
 import { EmployerUnitList } from "./resources/employer/units";
-import { AdminTheme } from './admin-theme'
+import { AdminTheme } from './admin-theme';
+import { UnitEmployeeList } from "./resources/employer/unit-employees";
+import { Route } from "react-router-dom";
 
 export const App = () => (
   <Admin 
     dataProvider={dataProvider} 
     authProvider={authProvider} 
     dashboard={Dashboard}
-    theme={AdminTheme}>
+    theme={AdminTheme}
+  >
     <Resource
       icon={BusinessIcon}
       name="companies"
@@ -65,5 +68,15 @@ export const App = () => (
       list={EmployerUnitList}
       icon={MoneyIcon}
     />
+    <CustomRoutes>
+      <Route
+        path="/employer/unit-employees/:slug"
+        element={<UnitEmployeeList />}
+      />
+      <Route
+        path="/employer/unit-employees/id/:id"
+        element={<UnitEmployeeList />}
+      />
+    </CustomRoutes>
   </Admin>
 );

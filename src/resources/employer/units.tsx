@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useNavigate } from "react-router";
 import {
     List,
 } from "react-admin";
@@ -13,14 +14,17 @@ import {
 import FilterListIcon from "@mui/icons-material/FilterList";
 import CounterBadge from "../../components/counter-badge";
 import DropdownMenu from "../../components/dropdown-menu";
+import RoundedButton from "../../components/rounded-button";
   
 export const EmployerUnitList = () => {
+    const navigate = useNavigate();
     // Units Data
     const [searchQuery, setSearchQuery] = React.useState("");
     const units = [
         {
             id: 1,
             dept: "Human resources",
+            slug: "human-resources",
             employee: 7,
             active: 4,
             inactive: 2,
@@ -29,6 +33,7 @@ export const EmployerUnitList = () => {
         {
             id: 2,
             dept: "Sales",
+            slug: "sales",
             employee: 10,
             active: 10,
             inactive: 0,
@@ -37,6 +42,7 @@ export const EmployerUnitList = () => {
         {
             id: 3,
             dept: "IT Support",
+            slug: "it-support",
             employee: 9,
             active: 6,
             inactive: 1,
@@ -50,14 +56,19 @@ export const EmployerUnitList = () => {
     );
     return (
         <List 
-        title="Salary" 
-        pagination={false} 
-        actions={false}
+            title="Salaries" 
+            pagination={false} 
+            actions={false}
         >
             <Box sx={{ p: 2}}>
-                <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
-                Units
-                </Typography>
+                <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+                    <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
+                        Units
+                    </Typography>
+                    <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
+                        <RoundedButton text="Create Unit" onClick={() => console.log("Clicked!")} />
+                    </Typography>
+                </Box>
             
                 <Box sx={{ width: "100%", p: 2, mb: 4, bgcolor: "#FFFFFF", borderRadius: 1 }}>
                     {/* Billing periods */}
@@ -119,7 +130,7 @@ export const EmployerUnitList = () => {
                                 </Box>
                                 <DropdownMenu
                                     actions={[
-                                        { label: "View", href: "/", target: "_blank" },
+                                        { label: "View", onClick: () => navigate(`/employer/unit-employees/${unit.slug}`) },
                                         { label: "Edit", onClick: () => console.log("Edit clicked") },
                                         { label: "Remove", onClick: () => console.log("Remove clicked") },
                                     ]}
