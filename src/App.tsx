@@ -19,7 +19,7 @@ import {
   EmployeeProfileShow,
 } from "./resources/employee-profiles";
 import Dashboard from "./resources/dashboard";
-import { SalaryList } from "./resources/salaries";
+import { SalaryList } from "./resources/employer/salaries";
 import { EmployerUnitList } from "./resources/employer/units";
 import { AdminTheme } from './admin-theme';
 import { UnitEmployeeList } from "./resources/employer/unit-employees";
@@ -66,7 +66,7 @@ export const App = () => (
       name="employer-units"
       options={{ label: "Units for Employer" }}
       list={EmployerUnitList}
-      icon={MoneyIcon}
+      icon={GroupIcon}
     />
     <CustomRoutes>
       <Route

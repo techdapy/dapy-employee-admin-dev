@@ -14,6 +14,7 @@ import FilterListIcon from "@mui/icons-material/FilterList";
 import CounterBadge from "../../components/counter-badge";
 import DropdownMenu from "../../components/dropdown-menu";
 import { useParams } from "react-router-dom";
+import RoundedButton from "../../components/rounded-button";
   
 export const UnitEmployeeList = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -59,13 +60,16 @@ export const UnitEmployeeList = () => {
                     <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
                         {slug?.replace(/-/g, ' ').toUpperCase()} 
                     </Typography>
+                    <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
+                        <RoundedButton text="Create Employee" onClick={() => console.log("Clicked!")} />
+                    </Typography>
                 </Box>
             
                 <Box sx={{ width: "100%", p: 2, mb: 4, bgcolor: "#FFFFFF", borderRadius: 1 }}>
                     {/* Billing periods */}
                     <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
                         <Typography variant="h6" fontWeight="bold">
-                            All Employees
+                            Employees
                         </Typography>
                         <IconButton>
                             <FilterListIcon />
@@ -126,7 +130,7 @@ export const UnitEmployeeList = () => {
                                             } 
                                             badgeColor={
                                                 employee.status == 'Active' ? 'success' 
-                                                : (employee.status == 'Inactive' ? 'secondary' : 'error')
+                                                : (employee.status == 'Inactive' ? 'primary' : 'error')
                                             }  
                                         />
                                     </Box>
