@@ -173,6 +173,7 @@ export const CompanyCreate = () => (
       <NumberInput
         source="globalEmployeeBenefitRate"
         label="Global Employee Benefit Rate (₦)"
+        defaultValue={0}
         required
       />
     </SimpleForm>
