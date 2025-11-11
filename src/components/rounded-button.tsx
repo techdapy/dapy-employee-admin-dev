@@ -26,6 +26,7 @@ const RoundedButton: React.FC<RoundedButtonProps> = ({
         borderRadius: "50px", // fully rounded
         textTransform: "none", // keep text case normal
         px: 3, // horizontal padding
+        ml: 1, // left margin
       }}
       startIcon={children} // if you pass an icon as children
     >

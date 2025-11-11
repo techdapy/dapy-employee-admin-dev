@@ -22,7 +22,8 @@ import Dashboard from "./resources/dashboard";
 import { SalaryList } from "./resources/employer/salaries";
 import { EmployerUnitList } from "./resources/employer/units";
 import { AdminTheme } from './admin-theme';
-import { UnitEmployeeList } from "./resources/employer/unit-employees";
+import { UnitEmployeeList } from "./resources/employer/unit-details";
+import { UnitEmployeeProfileList } from "./resources/employer/employee";
 import { Route } from "react-router-dom";
 
 export const App = () => (
@@ -64,18 +65,18 @@ export const App = () => (
     />
     <Resource
       name="employer-units"
-      options={{ label: "Units for Employer" }}
+      options={{ label: "Units (Employer)" }}
       list={EmployerUnitList}
       icon={GroupIcon}
     />
     <CustomRoutes>
       <Route
-        path="/employer/unit-employees/:slug"
+        path="/employer/unit-details/:slug"
         element={<UnitEmployeeList />}
       />
       <Route
-        path="/employer/unit-employees/id/:id"
-        element={<UnitEmployeeList />}
+        path="/employer/employee/id/:id"
+        element={<UnitEmployeeProfileList />}
       />
     </CustomRoutes>
   </Admin>

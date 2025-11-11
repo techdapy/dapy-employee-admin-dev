@@ -30,21 +30,21 @@ import { Title } from "react-admin";
 const Dashboard = () => {
   // Statistics Data
   const stats = [
-    {
-      label: "Employees",
-      value: 100,
-      icon: <Person sx={{ color: "#1976d2", fontSize: 28 }} />,
-      status: 'normal'
-    },
+    // {
+    //   label: "Employees",
+    //   value: 100,
+    //   icon: <Person sx={{ color: "#1976d2", fontSize: 28 }} />,
+    //   status: 'normal'
+    // },
     {
       label: "Active Employees",
-      value: '80% (80)',
+      value: '80%',
       icon: <Person sx={{ color: "#4caf50", fontSize: 28 }} />,
       status: 'active'
     },
     {
       label: "Inactive Employees",
-      value: '20% (20)',
+      value: '20%',
       icon: <Person sx={{ color: "#ff9800", fontSize: 28 }} />,
       status: 'inactive'
     },
@@ -133,7 +133,7 @@ const Dashboard = () => {
   return (
     <>
       <Title title="Dashboard" />
-      <Box sx={{ p: 2 }} title="Dashboard">
+      <Box sx={{ p: 2 }}>
 
         <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
           Hilton Garden Inn
@@ -184,41 +184,41 @@ const Dashboard = () => {
               mb:3
             }}
           >
-              <Typography variant="h6" fontWeight="bold" mb={2} sx={{ pl: 2, pt:2 }}>
-                {previousMonth + ', ' + currentYear} Withdrawal Overview.
-              </Typography>
-              <Divider sx={{ mb: 2, mt: 2 }} />
-              <Box sx={{ display:"flex", justifyContent:"space-between" }}>
-                <Box sx={{ width: '60%' }}>
-                  {/* <ChartContainer
-                    width={650}
-                    height={600}
-                    series={[
-                      {
-                        type: 'bar',
-                        label: 'Withdrawals',
-                        data: monthTotalWithdrawals,
-                        valueFormatter: (v) => `${v}`,
-                      },
-                    ]}
-                    xAxis={[{ scaleType: 'band', data: weeks }]}
-                    yAxis={[{ label: 'Amount' }]}
-                    sx={{ width: '100%' }}
-                  >
-                    <BarPlot />
-                    <ChartsXAxis />
-                    <ChartsYAxis />
-                  </ChartContainer> */}
-                   <PieChart
-                    series={[{ innerRadius: 50, outerRadius: 100, data: monthOverview, arcLabel: 'value' }]}
-                    {...monthOverviewSettings}
-                    sx={{ width: '100%' }}
-                  />
-                </Box>
-                <Box sx={{ width: '38%' }}>
-                  <Typography>Chart decsription</Typography>
-                </Box>
+            <Typography variant="h6" fontWeight="bold" mb={2} sx={{ pl: 2, pt:2 }}>
+              {previousMonth + ', ' + currentYear} Withdrawal Overview.
+            </Typography>
+            <Divider sx={{ mb: 2, mt: 2 }} />
+            <Box sx={{ display:"flex", justifyContent:"space-between" }}>
+              <Box sx={{ width: '60%' }}>
+                {/* <ChartContainer
+                  width={650}
+                  height={600}
+                  series={[
+                    {
+                      type: 'bar',
+                      label: 'Withdrawals',
+                      data: monthTotalWithdrawals,
+                      valueFormatter: (v) => `${v}`,
+                    },
+                  ]}
+                  xAxis={[{ scaleType: 'band', data: weeks }]}
+                  yAxis={[{ label: 'Amount' }]}
+                  sx={{ width: '100%' }}
+                >
+                  <BarPlot />
+                  <ChartsXAxis />
+                  <ChartsYAxis />
+                </ChartContainer> */}
+                  <PieChart
+                  series={[{ innerRadius: 50, outerRadius: 100, data: monthOverview, arcLabel: 'value' }]}
+                  {...monthOverviewSettings}
+                  sx={{ width: '100%' }}
+                />
               </Box>
+              <Box sx={{ width: '38%' }}>
+                <Typography>Chart decsription</Typography>
+              </Box>
+            </Box>
               
           </Card>
 
@@ -324,7 +324,6 @@ const Dashboard = () => {
         </Card>
       </Box>
     </>
-    
   );
 };
 

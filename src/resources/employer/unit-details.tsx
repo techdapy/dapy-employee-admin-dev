@@ -2,6 +2,7 @@ import * as React from "react";
 import {
     List,
 } from "react-admin";
+import { useNavigate } from "react-router";
 import {
     Box,
     Typography,
@@ -9,14 +10,76 @@ import {
     Stack,
     IconButton,
     TextField,
+    Card,
+    CardContent,
 } from "@mui/material";
+import Grid from "@mui/material/Grid2";
 import FilterListIcon from "@mui/icons-material/FilterList";
 import CounterBadge from "../../components/counter-badge";
 import DropdownMenu from "../../components/dropdown-menu";
 import { useParams } from "react-router-dom";
 import RoundedButton from "../../components/rounded-button";
+import { unparse } from "papaparse";
+import {
+    Person,
+    LockClock,
+    FilterTiltShift,
+  } from "@mui/icons-material";
   
 export const UnitEmployeeList = () => {
+    const navigate = useNavigate();
+    // Statistics Data
+    const stats = [
+        // {
+        //   label: "Employees",
+        //   value: 100,
+        //   icon: <Person sx={{ color: "#1976d2", fontSize: 28 }} />,
+        //   status: 'normal'
+        // },
+        {
+            label: "Active Employees",
+            value: '80%',
+            icon: <Person sx={{ color: "#4caf50", fontSize: 28 }} />,
+            status: 'active'
+        },
+        {
+            label: "Inactive Employees",
+            value: '20%',
+            icon: <Person sx={{ color: "#ff9800", fontSize: 28 }} />,
+            status: 'inactive'
+        },
+        {
+            label: "Total Time",
+            value: '42hrs 30mins',
+            icon: <LockClock sx={{ color: "#1976d2", fontSize: 28 }} />,
+            status: 'normal'
+        },
+        {
+            label: "Shift-level",
+            value: "2",
+            icon: <FilterTiltShift sx={{ color: "#1976d2", fontSize: 28 }} />,
+            status: 'normal'
+        },
+        // {
+        //   label: "Total transferred (Last 7 days)",
+        //   value: "₦6,000,000",
+        //   icon: <Money sx={{ color: "#1976d2", fontSize: 28 }} />,
+        //   status: 'normal'
+        // },
+    ];
+
+    const handleExport = async () => {
+
+    const csv = unparse(stats);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const link = window.URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = link;
+    a.download = "salary_data.csv";
+    a.click();
+    };
+
     const { slug } = useParams<{ slug: string }>();
     // Employee Data
     const [searchQuery, setSearchQuery] = React.useState("");
@@ -51,7 +114,7 @@ export const UnitEmployeeList = () => {
     return (
         <List 
             resource="employer-units"
-            title={slug?.replace(/-/g, ' ').toUpperCase() + " - Employees"} 
+            title={slug?.replace(/-/g, ' ').toUpperCase()} 
             pagination={false} 
             actions={false}
         >
@@ -60,9 +123,50 @@ export const UnitEmployeeList = () => {
                     <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
                         {slug?.replace(/-/g, ' ').toUpperCase()} 
                     </Typography>
-                    <Typography variant="h5" fontWeight="bold" mb={4} mt={2}>
-                        <RoundedButton text="Create Employee" onClick={() => console.log("Clicked!")} />
-                    </Typography>
+                    <Box>
+                        <Typography variant="h5" fontWeight="bold" mb={4} mt={2} >
+                            <RoundedButton text="Export" onClick={handleExport}  />
+                            <RoundedButton text="Create Employee" onClick={() => console.log("Clicked!")} />
+                        </Typography>
+                    </Box>
+                </Box>
+
+                {/* Statistics */}
+                <Box>
+                    <Grid container spacing={2} sx={{ mb: 3 }}>
+                        {stats.map((item) => (
+                            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={item.label}>
+                            <Card
+                                sx={{
+                                p: 2,
+                                borderRadius: 1,
+                                boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
+                                borderRight: item.status === 'active' ? '5px solid #4caf50' : item.status === 'inactive' ? '5px solid #ff9800' : item.status === 'normal' ? '5px solid #1976d2' : '#ff9800' ,
+                                }}
+                            >
+                                <Box
+                                sx={{
+                                    display: "grid",
+                                    alignItems: "left",
+                                    width: 40,
+                                    height: 40,
+                                    mr: 2,
+                                }}
+                                >
+                                {item.icon}
+                                </Box>
+                                <CardContent sx={{ p: 0 }}>
+                                <Typography variant="h5" fontWeight="bold" color="text.primary">
+                                    {item.value}
+                                </Typography>
+                                <Typography variant="body2" color="text.secondary">
+                                    {item.label}
+                                </Typography>
+                                </CardContent>
+                            </Card>
+                            </Grid>
+                        ))}
+                    </Grid>
                 </Box>
             
                 <Box sx={{ width: "100%", p: 2, mb: 4, bgcolor: "#FFFFFF", borderRadius: 1 }}>
@@ -136,7 +240,7 @@ export const UnitEmployeeList = () => {
                                     </Box>
                                     <DropdownMenu
                                         actions={[
-                                            { label: "View", href: "/", target: "_blank" },
+                                            { label: "View", onClick: () => navigate(`/employer/employee/id/${employee.id}`) },
                                             { label: "Edit", onClick: () => console.log("Edit clicked") },
                                             { label: "Remove", onClick: () => console.log("Remove clicked") },
                                         ]}
