@@ -21,9 +21,12 @@ import {
 import Dashboard from "./resources/dashboard";
 import { SalaryList } from "./resources/employer/salaries";
 import { EmployerUnitList } from "./resources/employer/units";
+import { EmployeeList } from "./resources/employer/employees";
 import { AdminTheme } from './admin-theme';
 import { UnitEmployeeList } from "./resources/employer/unit-details";
-import { UnitEmployeeProfileList } from "./resources/employer/employee";
+import { EmployeeInformation } from "./resources/employer/employee-information";
+import { EmployeeBasicDetails } from "./resources/employer/employee-basic-details.tsx";
+import { EmployeeSalary } from "./resources/employer/employee-salary.tsx";
 import { Route } from "react-router-dom";
 
 export const App = () => (
@@ -60,6 +63,7 @@ export const App = () => (
     />
     <Resource
       name="salaries"
+      options={{ label: "Salary (Employer)" }}
       list={SalaryList}
       icon={MoneyIcon}
     />
@@ -69,14 +73,28 @@ export const App = () => (
       list={EmployerUnitList}
       icon={GroupIcon}
     />
+    <Resource
+      name="employees"
+      options={{ label: "Employees (Employer)" }}
+      list={EmployeeList}
+      icon={GroupIcon}
+    />
     <CustomRoutes>
       <Route
         path="/employer/unit-details/:slug"
         element={<UnitEmployeeList />}
       />
       <Route
-        path="/employer/employee/id/:id"
-        element={<UnitEmployeeProfileList />}
+        path="/employer/employee/:id"
+        element={<EmployeeInformation />}
+      />
+      <Route
+        path="/employer/employee/basic-details/:id"
+        element={<EmployeeBasicDetails />}
+      />
+      <Route
+        path="/employer/employee/salary/:id"
+        element={<EmployeeSalary />}
       />
     </CustomRoutes>
   </Admin>

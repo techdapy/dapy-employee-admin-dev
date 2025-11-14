@@ -171,15 +171,15 @@ export const UnitEmployeeList = () => {
             
                 <Box sx={{ width: "100%", p: 2, mb: 4, bgcolor: "#FFFFFF", borderRadius: 1 }}>
                     {/* Billing periods */}
-                    <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
-                        <Typography variant="h6" fontWeight="bold">
+                    <Stack direction="row" justifyContent="right" alignItems="center" mb={2}>
+                        {/* <Typography variant="h6" fontWeight="bold">
                             Employees
-                        </Typography>
+                        </Typography> */}
                         <IconButton>
                             <FilterListIcon />
                         </IconButton>
                     </Stack>
-                    <Divider />
+                    {/* <Divider /> */}
                     <Stack mt={2}>
                         
                         {/* Search filter for units */}
@@ -240,7 +240,7 @@ export const UnitEmployeeList = () => {
                                     </Box>
                                     <DropdownMenu
                                         actions={[
-                                            { label: "View", onClick: () => navigate(`/employer/employee/id/${employee.id}`) },
+                                            { label: "View", onClick: () => navigate(`/employer/employee/${employee.id}`) },
                                             { label: "Edit", onClick: () => console.log("Edit clicked") },
                                             { label: "Remove", onClick: () => console.log("Remove clicked") },
                                         ]}
