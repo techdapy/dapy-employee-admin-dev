@@ -129,42 +129,42 @@ export const Header = () => {
               Salary
             </MenuItem>
             <MenuItem
-              onClick={() => {navigate('/employment-details')}}
+              onClick={() => {navigate('/employer/employee/employment-info/'+id)}}
               sx={{
-                color: isActive("/employment-details") ? "primary.main" : "inherit",
-                fontWeight: isActive("/employment-details") ? "bold" : "normal",
+                color: isActive("/employer/employee/employment-info/"+id) ? "primary.main" : "inherit",
+                fontWeight: isActive("/employer/employee/employment-info/"+id) ? "bold" : "normal",
                 borderRadius: 1,
-                borderBottom: isActive("/employment-details") ? "3px solid" : "none",
+                borderBottom: isActive("/employer/employee/employment-info/"+id) ? "3px solid" : "none",
                 mx: 1,
               }}
             >
               Employment Details
             </MenuItem>
-            {/* <MenuItem
-              onClick={() => {navigate('/message')}}
+            <MenuItem
+              onClick={() => {navigate('/employer/employee/message/'+id)}}
               sx={{
-                color: isActive("/message") ? "primary.main" : "inherit",
-                fontWeight: isActive("/message") ? "bold" : "normal",
+                color: isActive("/employer/employee/message/"+id) ? "primary.main" : "inherit",
+                fontWeight: isActive("/employer/employee/message/"+id) ? "bold" : "normal",
                 borderRadius: 1,
-                borderBottom: isActive("/message") ? "3px solid" : "none",
+                borderBottom: isActive("/employer/employee/message/"+id) ? "3px solid" : "none",
                 mx: 1,
               }}
             >
               Message
-            </MenuItem> */}
+            </MenuItem>
             <MenuItem
-              onClick={() => {navigate('/direct-deposit')}}
+              onClick={() => {navigate('/employer/employee/direct-deposit/'+id)}}
               sx={{
-                color: isActive("/direct-deposit") ? "primary.main" : "inherit",
-                fontWeight: isActive("/direct-deposit") ? "bold" : "normal",
+                color: isActive("/employer/employee/direct-deposit/"+id) ? "primary.main" : "inherit",
+                fontWeight: isActive("/employer/employee/direct-deposit/"+id) ? "bold" : "normal",
                 borderRadius: 1,
-                borderBottom: isActive("/direct-deposit") ? "3px solid" : "none",
+                borderBottom: isActive("/employer/employee/direct-deposit/"+id) ? "3px solid" : "none",
                 mx: 1,
               }}
             >
               Direct Deposit
             </MenuItem>
-            <MenuItem
+            {/* <MenuItem
               onClick={() => {navigate('/dapy-card')}}
               sx={{
                 color: isActive("/dapy-card") ? "primary.main" : "inherit",
@@ -187,10 +187,8 @@ export const Header = () => {
               }}
             >
               DapyMe Credit
-            </MenuItem>
+            </MenuItem> */}
         </Box>
-
-
     </>
     );
 }

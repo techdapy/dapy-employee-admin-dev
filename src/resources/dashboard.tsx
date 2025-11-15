@@ -107,7 +107,7 @@ const Dashboard = () => {
   //Chart data
   const currentDate = new Date();
   const currentYear = currentDate.getFullYear();
-  currentDate.setMonth(currentDate.getMonth()-1);
+  currentDate.setMonth(currentDate.getMonth() - 1);
   const previousMonth = currentDate.toLocaleString('default', { month: 'long' });
 
   // const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
@@ -148,7 +148,7 @@ const Dashboard = () => {
                   p: 2,
                   borderRadius: 1,
                   boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
-                  borderRight: item.status === 'active' ? '5px solid #4caf50' : item.status === 'inactive' ? '5px solid #ff9800' : item.status === 'normal' ? '5px solid #1976d2' : '#ff9800' ,
+                  borderRight: item.status === 'active' ? '5px solid #4caf50' : item.status === 'inactive' ? '5px solid #ff9800' : item.status === 'normal' ? '5px solid #1976d2' : '#ff9800',
                 }}
               >
                 <Box
@@ -176,19 +176,19 @@ const Dashboard = () => {
         </Grid>
 
         {/* Charts */}
-        <Box sx={{ mb: 4, width: '100%'}}>
-          <Card 
-            sx={{ 
-              borderRadius: 1, 
+        <Box sx={{ mb: 4, width: '100%' }}>
+          <Card
+            sx={{
+              borderRadius: 1,
               boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
-              mb:3
+              mb: 3
             }}
           >
-            <Typography variant="h6" fontWeight="bold" mb={2} sx={{ pl: 2, pt:2 }}>
+            <Typography variant="h6" fontWeight="bold" mb={2} sx={{ pl: 2, pt: 2 }}>
               {previousMonth + ', ' + currentYear} Withdrawal Overview.
             </Typography>
             <Divider sx={{ mb: 2, mt: 2 }} />
-            <Box sx={{ display:"flex", justifyContent:"space-between" }}>
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Box sx={{ width: '60%' }}>
                 {/* <ChartContainer
                   width={650}
@@ -209,7 +209,7 @@ const Dashboard = () => {
                   <ChartsXAxis />
                   <ChartsYAxis />
                 </ChartContainer> */}
-                  <PieChart
+                <PieChart
                   series={[{ innerRadius: 50, outerRadius: 100, data: monthOverview, arcLabel: 'value' }]}
                   {...monthOverviewSettings}
                   sx={{ width: '100%' }}
@@ -219,12 +219,12 @@ const Dashboard = () => {
                 <Typography>Chart decsription</Typography>
               </Box>
             </Box>
-              
+
           </Card>
 
-          <Card 
-            sx={{ 
-              borderRadius: 1, 
+          <Card
+            sx={{
+              borderRadius: 1,
               boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
               width: '100%'
             }}
@@ -268,18 +268,18 @@ const Dashboard = () => {
 
             {/* Search filter for activities */}
             <TextField
-                  placeholder="Search"
-                  variant="outlined"
-                  size="small"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  sx={{
-                      mb: 2,
-                      width: "30%",
-                      height: 40,
-                      "& .MuiOutlinedInput-root": { borderRadius: 3 },
-                    }}
-              />
+              placeholder="Search"
+              variant="outlined"
+              size="small"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              sx={{
+                mb: 2,
+                width: "30%",
+                height: 40,
+                "& .MuiOutlinedInput-root": { borderRadius: 3 },
+              }}
+            />
 
             {/* List */}
             <List>
@@ -309,7 +309,7 @@ const Dashboard = () => {
                     </ListItem>
                     {index < filteredActivities.length - 1 && <Divider />}
                   </React.Fragment>
-                )) 
+                ))
               ) : (
                 <Typography
                   variant="body2"

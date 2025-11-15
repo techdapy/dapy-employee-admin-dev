@@ -24,9 +24,12 @@ import { EmployerUnitList } from "./resources/employer/units";
 import { EmployeeList } from "./resources/employer/employees";
 import { AdminTheme } from './admin-theme';
 import { UnitEmployeeList } from "./resources/employer/unit-details";
-import { EmployeeInformation } from "./resources/employer/employee-information";
+import { EmployeeTimeTracking } from "./resources/employer/employee-time-tracking.tsx";
 import { EmployeeBasicDetails } from "./resources/employer/employee-basic-details.tsx";
 import { EmployeeSalary } from "./resources/employer/employee-salary.tsx";
+import { EmployeeEmploymentInfo } from "./resources/employer/employee-employment-info.tsx";
+import { DirectDeposit } from "./resources/employer/employee-direct-deposit.tsx";
+import { Message } from "./resources/employer/employee-message.tsx";
 import { Route } from "react-router-dom";
 
 export const App = () => (
@@ -86,7 +89,7 @@ export const App = () => (
       />
       <Route
         path="/employer/employee/:id"
-        element={<EmployeeInformation />}
+        element={<EmployeeTimeTracking />}
       />
       <Route
         path="/employer/employee/basic-details/:id"
@@ -95,6 +98,18 @@ export const App = () => (
       <Route
         path="/employer/employee/salary/:id"
         element={<EmployeeSalary />}
+      />
+      <Route
+        path="/employer/employee/employment-info/:id"
+        element={<EmployeeEmploymentInfo />}
+      />
+      <Route
+        path="/employer/employee/direct-deposit/:id"
+        element={<DirectDeposit />}
+      />
+      <Route
+        path="/employer/employee/message/:id"
+        element={<Message />}
       />
     </CustomRoutes>
   </Admin>
