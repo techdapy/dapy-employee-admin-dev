@@ -25,8 +25,11 @@ import {
     LockClock,
     FilterTiltShift,
 } from "@mui/icons-material";
+import Modal from "../../components/modal";
+import UnitCreate from "./unit-create.tsx"
 
 export const EmployerUnitList = () => {
+    const [open, setOpen] = React.useState(false);
     // Statistics Data
     const stats = [
         // {
@@ -118,20 +121,13 @@ export const EmployerUnitList = () => {
     );
     return (
         <>
-        <Modal
+            <Modal
                 open={open}
-                onClose={handleClose}
-                aria-labelledby="child-modal-title"
-                aria-describedby="child-modal-description"
+                onClose={() => setOpen(false)}
+                title="Create Employee"
+                width={800}
             >
-                <Box sx={{ ...style, width: 800 }}>
-                    <h2 id="child-modal-title">Text in a child modal</h2>
-                    {/* <p id="child-modal-description">
-                        
-                    </p> */}
-                    <p><EmployeeCreate /></p>
-                    <Button onClick={handleClose}>Close Child Modal</Button>
-                </Box>
+                <UnitCreate />
             </Modal>
             <List
                 title="Units"
@@ -146,7 +142,7 @@ export const EmployerUnitList = () => {
                         <Box>
                             <Typography variant="h5" fontWeight="bold" mb={4} mt={2} >
                                 <RoundedButton text="Export" onClick={handleExport} />
-                                <RoundedButton text="Create Unit" onClick={() => console.log("Clicked!")} />
+                                <RoundedButton text="Create Unit" onClick={() => setOpen(true)} />
                             </Typography>
                         </Box>
                     </Box>
