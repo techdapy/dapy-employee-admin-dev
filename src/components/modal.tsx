@@ -19,32 +19,33 @@ export default function ReusableModal({
   showCloseButton = true,
 }: ReusableModalProps) {
   const style = {
-    position: "absolute" as const,
-    top: "50%",
-    left: "50%",
-    transform: "translate(-50%, -50%)",
     width,
+    maxWidth: "95%", // responsive on small screens
     bgcolor: "background.paper",
-    borderRadius: "14px",
     boxShadow: 24,
     p: 4,
+    margin: "40px auto", // centers modal but allows page scroll
   };
 
   return (
-    <Modal open={open} onClose={onClose}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      sx={{
+        display: "block", // allow modal to follow page scroll
+        overflow: "auto", // page scroll for tall modals
+        top: 0,
+        left: 0,
+      }}
+    //   disablePortal // render inline, not in a portal
+    >
       <Box sx={style}>
-        {title && (
-          <h2 className="text-xl font-semibold mb-4">{title}</h2>
-        )}
+        {title && <h2 className="text-xl font-semibold mb-4">{title}</h2>}
 
         <div>{children}</div>
 
         {showCloseButton && (
-          <Button
-            variant="contained"
-            sx={{ mt: 3 }}
-            onClick={onClose}
-          >
+          <Button variant="contained" sx={{ mt: 3 }} onClick={onClose}>
             Close
           </Button>
         )}

@@ -25,11 +25,13 @@ import {
     LockClock,
     FilterTiltShift,
 } from "@mui/icons-material";
-import Modal from "../../components/modal";
+import ReusableModal from "../../components/modal";
 import UnitCreate from "./unit-create.tsx"
+import UnitEdit from "./unit-edit.tsx"
 
 export const EmployerUnitList = () => {
-    const [open, setOpen] = React.useState(false);
+    const [openCreateUnit, setOpenCreateUnit] = React.useState(false);
+    const [openEditUnit, setOpenEditUnit] = React.useState(false);
     // Statistics Data
     const stats = [
         // {
@@ -121,14 +123,23 @@ export const EmployerUnitList = () => {
     );
     return (
         <>
-            <Modal
-                open={open}
-                onClose={() => setOpen(false)}
-                title="Create Employee"
+            <ReusableModal
+                open={openCreateUnit}
+                onClose={() => setOpenCreateUnit(false)}
+                title="Create Unit"
                 width={800}
             >
                 <UnitCreate />
-            </Modal>
+            </ReusableModal>
+            <ReusableModal
+                open={openEditUnit}
+                onClose={() => setOpenEditUnit(false)}
+                title="Edit Unit"
+                width={800}
+            >
+                <UnitEdit />
+                
+            </ReusableModal>
             <List
                 title="Units"
                 pagination={false}
@@ -142,7 +153,7 @@ export const EmployerUnitList = () => {
                         <Box>
                             <Typography variant="h5" fontWeight="bold" mb={4} mt={2} >
                                 <RoundedButton text="Export" onClick={handleExport} />
-                                <RoundedButton text="Create Unit" onClick={() => setOpen(true)} />
+                                <RoundedButton text="Create Unit" onClick={() => setOpenCreateUnit(true)} />
                             </Typography>
                         </Box>
                     </Box>
@@ -250,7 +261,7 @@ export const EmployerUnitList = () => {
                                         <DropdownMenu
                                             actions={[
                                                 { label: "View", onClick: () => navigate(`/employer/unit-details/${unit.slug}`) },
-                                                { label: "Edit", onClick: () => console.log("Edit clicked") },
+                                                { label: "Edit", onClick: () => setOpenEditUnit(true) },
                                                 { label: "Remove", onClick: () => console.log("Remove clicked") },
                                             ]}
                                         />

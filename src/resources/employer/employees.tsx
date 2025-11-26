@@ -26,11 +26,13 @@ import {
     LockClock,
     FilterTiltShift,
 } from "@mui/icons-material";
-import Modal from "../../components/modal";
+import ReusableModal from "../../components/modal";
 import EmployeeCreate from "./employee-create.tsx"
+import EmployeeEdit from "./employee-edit.tsx"
 
 export const EmployeeList = () => {
-    const [open, setOpen] = React.useState(false);
+    const [openCreateEmployee, setOpenCreateEmployee] = React.useState(false);
+    const [openEditEmployee, setOpenEditEmployee] = React.useState(false);
     const navigate = useNavigate();
     // Statistics Data
     const stats = [
@@ -117,14 +119,22 @@ export const EmployeeList = () => {
     );
     return (
         <>
-            <Modal
-                open={open}
-                onClose={() => setOpen(false)}
+            <ReusableModal
+                open={openCreateEmployee}
+                onClose={() => setOpenCreateEmployee(false)}
                 title="Create Employee"
                 width={800}
             >
                 <EmployeeCreate />
-            </Modal>
+            </ReusableModal>
+            <ReusableModal
+                open={openEditEmployee}
+                onClose={() => setOpenEditEmployee(false)}
+                title="Edit Employee"
+                width={800}
+            >
+                <EmployeeEdit />
+            </ReusableModal>
             <List
                 resource="employees"
                 title={slug?.replace(/-/g, ' ').toUpperCase()}
@@ -139,7 +149,7 @@ export const EmployeeList = () => {
                         <Box>
                             <Typography variant="h5" fontWeight="bold" mb={4} mt={2} >
                                 <RoundedButton text="Export" onClick={handleExport} />
-                                <RoundedButton text="Create Employee" onClick={() => setOpen(true)} />
+                                <RoundedButton text="Create Employee" onClick={() => setOpenCreateEmployee(true)} />
                             </Typography>
                         </Box>
                     </Box>
@@ -255,7 +265,7 @@ export const EmployeeList = () => {
                                             <DropdownMenu
                                                 actions={[
                                                     { label: "View", onClick: () => navigate(`/employer/employee/${employee.id}`) },
-                                                    { label: "Edit", onClick: () => console.log("Edit clicked") },
+                                                    { label: "Edit", onClick: () => setOpenEditEmployee(true) },
                                                     { label: "Remove", onClick: () => console.log("Remove clicked") },
                                                 ]}
                                             />

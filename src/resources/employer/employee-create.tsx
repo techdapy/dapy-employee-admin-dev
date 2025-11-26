@@ -8,14 +8,11 @@ export default function EmployeeCreate() {
         sx={{
           background: "#fff",
           borderRadius: "20px",
-          p: 4,
           maxWidth: 900,
           mx: "auto",
           mt: 4,
         }}
       >
-        <h2 className="text-2xl font-semibold text-gray-800 mb-6">Create employee</h2>
-
         <SimpleForm toolbar={<FormToolbar />}
           sx={{
             "> div": {
