@@ -13,7 +13,6 @@ import {
   Show,
   SimpleShowLayout,
   FunctionField,
-  BooleanField,
   ReferenceField,
   NumberField,
   ReferenceInput,
