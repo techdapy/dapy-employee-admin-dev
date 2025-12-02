@@ -17,6 +17,8 @@ import {
   EmployeeProfileList,
   EmployeeProfileShow,
 } from "./resources/employee-profiles";
+import { InvoiceList, InvoiceShow } from "./resources/invoices";
+import { AttachMoney } from "@mui/icons-material";
 
 export const App = () => (
   <Admin dataProvider={dataProvider} authProvider={authProvider}>
@@ -44,6 +46,13 @@ export const App = () => (
       edit={EmployeeProfileEdit}
       show={EmployeeProfileShow}
       create={EmployeeProfileCreate}
+    />
+
+    <Resource
+      name="invoices"
+      icon={AttachMoney}
+      list={InvoiceList}
+      show={InvoiceShow}
     />
   </Admin>
 );

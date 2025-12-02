@@ -47,8 +47,9 @@ export const CompanyList = () => (
   <List>
     <Datagrid sort={{ field: "createdAt", order: "DESC" }}>
       <TextField source="name" label="Company Name" />
-      <TextField source="address" />
-      <TextField source="identificationNumber" />
+      <TextField source="addressFirstLine" label="Address First Line" />
+      <TextField source="addressSecondLine" label="Address Second Line" />
+      <TextField source="taxIdentificationNumber" label="Tax ID" />
       <BooleanField
         source="isGlobalEmployeeBenefitActive"
         label="Global Employee Benefit"
@@ -66,20 +67,19 @@ export const CompanyList = () => (
 export const CompanyShow = () => (
   <Show>
     <SimpleShowLayout>
-      <div
-        style={{
-          display: "flex",
-          gap: 32,
-          alignItems: "flex-start",
-          alignContent: "flex-start",
-          flexWrap: "wrap",
-          flexShrink: 0,
-        }}
-      >
+      <div style={{ display: "flex", gap: 32 }}>
         <SimpleShowLayout>
           <TextField source="name" label="Company Name" />
-          <TextField source="address" />
-          <TextField source="identificationNumber" />
+          <TextField source="addressFirstLine" label="Address First Line" />
+          <TextField source="addressSecondLine" label="Address Second Line" />
+          <TextField source="taxIdentificationNumber" label="Tax ID" />
+          <FunctionField
+            source="billingDepartmentName"
+            label="Billing Department Name"
+            render={(record) => record.billingDepartmentName || "-"}
+          />
+        </SimpleShowLayout>
+        <SimpleShowLayout>
           <BooleanField
             source="isGlobalEmployeeBenefitActive"
             label="Global Employee Benefit"
@@ -128,16 +128,22 @@ export const CompanyShow = () => (
 export const CompanyEdit = () => (
   <Edit mutationMode="pessimistic" redirect="list">
     <SimpleForm>
-      <TextInput source="name" required label="Copmany name" />
+      <TextInput source="name" required label="Company name" />
       <TextInput
-        source="address"
+        source="addressFirstLine"
         validate={validateAddress}
-        multiline
-        maxRows={3}
-        parse={checkForLinesLimit}
         required
       />
-      <TextInput source="identificationNumber" required />
+      <TextInput
+        source="addressSecondLine"
+        validate={validateAddress}
+        required
+      />
+      <TextInput source="taxIdentificationNumber" label="Tax ID" required />
+      <TextInput
+        source="billingDepartmentName"
+        label="Billing Department Name"
+      />
       <BooleanInput
         source="isGlobalEmployeeBenefitActive"
         label="Global Employee Benefit"
@@ -158,14 +164,20 @@ export const CompanyCreate = () => (
     <SimpleForm>
       <TextInput source="name" required label="Company Name" />
       <TextInput
-        source="address"
+        source="addressFirstLine"
         validate={validateAddress}
-        multiline
-        maxRows={3}
-        parse={checkForLinesLimit}
         required
       />
-      <TextInput source="identificationNumber" required />
+      <TextInput
+        source="addressSecondLine"
+        validate={validateAddress}
+        required
+      />
+      <TextInput source="taxIdentificationNumber" label="Tax ID" required />
+      <TextInput
+        source="billingDepartmentName"
+        label="Billing Department Name"
+      />
       <BooleanInput
         source="isGlobalEmployeeBenefitActive"
         label="Global Employee Benefit"
