@@ -66,20 +66,13 @@ export const CompanyList = () => (
 export const CompanyShow = () => (
   <Show>
     <SimpleShowLayout>
-      <div
-        style={{
-          display: "flex",
-          gap: 32,
-          alignItems: "flex-start",
-          alignContent: "flex-start",
-          flexWrap: "wrap",
-          flexShrink: 0,
-        }}
-      >
+      <div style={{ display: "flex", gap: 32 }}>
         <SimpleShowLayout>
           <TextField source="name" label="Company Name" />
           <TextField source="address" />
           <TextField source="identificationNumber" />
+        </SimpleShowLayout>
+        <SimpleShowLayout>
           <BooleanField
             source="isGlobalEmployeeBenefitActive"
             label="Global Employee Benefit"
