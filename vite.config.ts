@@ -56,12 +56,7 @@ export default defineConfig(({ mode }) => ({
     // Możesz zachować allowedHosts dla środowiska deweloperskiego
     allowedHosts: ["dev.app.dapy.io"],
   },
-  resolve: { 
-    alias: {
-      '@mui/x-charts/ChartsXAxis': '/node_modules/@mui/x-charts/ChartsXAxis/index.js',
-      '@mui/x-charts/ChartsYAxis': '/node_modules/@mui/x-charts/ChartsYAxis/index.js',
-    },
-  },
+  resolve: { alias },
   base: "/admin/", // Zmiana base na /admin/
   // Explicitly define the entry point
   build: {
