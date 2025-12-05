@@ -1,0 +1,82 @@
+name: Admin CI DEV
+
+on:
+  push:
+    branches:
+      - main
+      - deploy-fix
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Archive workspace
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-source
+          path: |
+            .
+            !.git
+            !.github
+          if-no-files-found: error
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    environment: DEV
+    steps:
+      - name: Download workspace
+        uses: actions/download-artifact@v4
+        with:
+          name: admin-source
+          path: .
+
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          printf "Host dev-server\n  HostName %s\n  User deployer\n  IdentityFile ~/.ssh/id_rsa\n  StrictHostKeyChecking no\n" "${{ secrets.DEV_SERVER_IP }}" >> ~/.ssh/config
+
+      - name: Create admin directory on server
+        run: ssh dev-server "mkdir -p /home/deployer/admin"
+
+      - name: Clean up admin directory on server
+        run: ssh dev-server "rm -rf /home/deployer/admin/*"
+
+      - name: Copy project files to server
+        run: rsync -avz --exclude=.git . dev-server:/home/deployer/admin/
+
+      - name: Copy environment variables
+        run: |
+          ssh dev-server "cat > /home/deployer/admin/.env << 'EOF'
+          VITE_FIREBASE_API_KEY=${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN=${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID=${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET=${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID=${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID=${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_API_URL=${{ vars.VITE_API_URL }}
+          EOF"
+
+      - name: Deploy application
+        run: |
+          ssh dev-server "cd /home/deployer/admin && docker-compose down || true"
+          ssh dev-server "cd /home/deployer/admin && docker-compose up -d --build"
+
+      - name: Verify deployment
+        run: |
+          sleep 2
+          ssh dev-server "docker logs \$(docker ps -qf name=admin)"
