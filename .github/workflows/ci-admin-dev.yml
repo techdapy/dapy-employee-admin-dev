@@ -22,10 +22,6 @@ jobs:
       - name: Install dependencies
         run: yarn install
 
-      # opcjonalnie: odkomentuj jeśli chcesz budować dla weryfikacji
-      # - name: Build app
-      #   run: yarn run build
-
       - name: Archive workspace
         uses: actions/upload-artifact@v4
         with:
